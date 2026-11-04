@@ -1,0 +1,336 @@
+
+<!-- ================= WEB DASHBOARD ================= -->
+<section class="sec" id="web">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>لوحة التحكم (ويب) للأطباء ومقدّمي الرعاية والمدير</h2>
+      <p>د. ليلى طبيبة بتتابع ٦ أطفال. اللوحة بتوريها مين محتاج اهتمام دلوقتي، وتقدر تدخل على ملف أي طفل وتشوف الرسوم البيانية والخط الزمني وملاحظات الأهل. كل مستخدم بيشوف القوائم المسموحة لدوره بس.</p>
+    </div>
+
+    <!-- login -->
+    <div class="group">
+      <h3>تسجيل الدخول حسب الدور</h3>
+      <p>نفس صفحة الدخول للكل، والنظام بيعرف الدور من الحساب ويعرض القوائم المسموحة له بس.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">care.assistivecare.app/login</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;min-height:470px">
+          <div style="background:var(--ink);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between">
+            <div class="row" style="font-weight:800;font-size:17px"><i style="width:24px;height:24px;border-radius:50%;border:4px solid var(--calm)"></i>AssistiveCare</div>
+            <div><h2 style="font-size:28px;line-height:1.2;max-width:420px">One place to follow every child in your care</h2><p style="color:#C9CCE6;margin-top:10px;max-width:420px">Live readings, AI alerts and parents' notes from each child's watch and app.</p></div>
+            <div class="row" style="gap:-6px">
+              <div class="ring sm"><div class="av">OH</div></div><div class="ring sm mild" style="margin-left:-6px"><div class="av">LF</div></div><div class="ring sm high" style="margin-left:-6px"><div class="av">NK</div></div><div class="ring sm" style="margin-left:-6px"><div class="av">YN</div></div>
+              <span style="margin-left:10px;color:#C9CCE6;font-size:12px">6 children monitored right now</span>
+            </div>
+          </div>
+          <div style="display:grid;place-items:center;background:var(--paper)">
+            <div class="col" style="width:330px;gap:12px">
+              <h2 style="font-size:22px">Sign in to the care dashboard</h2>
+              <div class="field"><span class="label">Work email</span><div class="in">laila.mansour@hopecenter.eg</div></div>
+              <div class="field"><span class="label">Password</span><div class="in">••••••••••</div></div>
+              <span class="btn block">Sign in</span>
+              <div class="card tight" style="font-size:12px"><b>What you'll see depends on your role</b>
+                <div class="list" style="margin-top:4px">
+                  <div class="li" style="padding:5px 0"><span class="pill peri">Healthcare professional</span><span class="muted small">Children, vitals, AI results, reports</span></div>
+                  <div class="li" style="padding:5px 0"><span class="pill calm">Caregiver</span><span class="muted small">Assigned children, medicines</span></div>
+                  <div class="li" style="padding:5px 0"><span class="pill gray">Administrator</span><span class="muted small">Users, roles, devices, export</span></div>
+                </div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>دخول آمن وصلاحيات حسب الدور</h5><div class="reqs"><span>US-H01</span><span>FR-WEB-01</span><span>FR-WEB-02</span><span>FR-WEB-03</span><span>UIR-WEB-01</span><span>UIR-WEB-02</span></div></div></div>
+    </div>
+
+    <!-- overview -->
+    <div class="group">
+      <h3>الصفحة الرئيسية: كل الأطفال في شاشة واحدة</h3>
+      <p>الأطفال اللي حالتهم مش هادية بيظهروا الأول، وجنبهم قائمة «محتاج اهتمام» وخريطة صغيرة.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">care.assistivecare.app/overview</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="grp">Monitoring</div>
+            <a class="on"><svg class="i sm"><use href="#home"/></svg>Overview</a>
+            <a><svg class="i sm"><use href="#users"/></svg>Children</a>
+            <a><svg class="i sm"><use href="#map"/></svg>Live map</a>
+            <a><svg class="i sm"><use href="#bell"/></svg>Alerts<span class="n">3</span></a>
+            <div class="grp">Care</div>
+            <a><svg class="i sm"><use href="#pill"/></svg>Medicines</a>
+            <a><svg class="i sm"><use href="#chart"/></svg>Reports</a>
+            <div class="me"><div class="ring sm"><div class="av">LM</div></div><div><b>Dr. Laila Mansour</b><span>Healthcare professional</span></div></div>
+          </nav>
+          <div class="main">
+            <div class="top"><div><h2>Good morning, Dr. Laila</h2><p class="muted">Tuesday, 4 November · 6 children in your care</p></div><span class="sp"></span><span class="search"><svg class="i sm"><use href="#search"/></svg>Search children or watches</span></div>
+            <div class="kpis">
+              <div class="kpi"><span class="label"><i style="width:9px;height:9px;border-radius:50%;background:var(--high)"></i>High stress now</span><b>1</b><span class="muted small">Nour Khaled</span></div>
+              <div class="kpi"><span class="label"><i style="width:9px;height:9px;border-radius:50%;background:var(--mild)"></i>Initial stress now</span><b>1</b><span class="muted small">Lina Farouk</span></div>
+              <div class="kpi"><span class="label"><svg class="i sm"><use href="#bell"/></svg>Open alerts</span><b>3</b><span class="muted small">2 new · 1 in review</span></div>
+              <div class="kpi"><span class="label"><svg class="i sm"><use href="#watch"/></svg>Watches online</span><b>5 / 6</b><span class="muted small">Adam's watch offline 47 min</span></div>
+            </div>
+            <div class="g2">
+              <div class="tcard">
+                <div class="hd"><h4>Children</h4><span class="muted small">Sorted by who needs attention</span></div>
+                <table class="t">
+                  <tr><th>Child</th><th>State (AI)</th><th>Heart rate</th><th>SpO₂</th><th>Temp</th><th>Location</th><th>Watch</th></tr>
+                  <tr style="background:#FFF6F5"><td><div class="row"><div class="ring sm high"><div class="av">NK</div></div><div><b>Nour Khaled</b><div class="muted small">5 yrs</div></div></div></td><td><span class="pill high">High stress</span></td><td><b style="color:var(--high)">131</b> <span class="muted small">usual 80–104</span></td><td>97%</td><td>37.1°</td><td><span class="pill high">Left City Mall</span></td><td>52% · now</td></tr>
+                  <tr><td><div class="row"><div class="ring sm mild"><div class="av">LF</div></div><div><b>Lina Farouk</b><div class="muted small">6 yrs</div></div></div></td><td><span class="pill mild">Initial stress</span></td><td><b>104</b> <span class="muted small">usual 82–100</span></td><td>97%</td><td>36.9°</td><td>Hope Center</td><td style="color:var(--high)">18% · 1 min</td></tr>
+                  <tr><td><div class="row"><div class="ring sm"><div class="av">OH</div></div><div><b>Omar Hassan</b><div class="muted small">8 yrs</div></div></div></td><td><span class="pill calm">Calm</span></td><td><b>92</b> <span class="muted small">usual 78–102</span></td><td>98%</td><td>36.7°</td><td>Al Noor School</td><td>64% · 2 min</td></tr>
+                  <tr><td><div class="row"><div class="ring sm"><div class="av">YN</div></div><div><b>Youssef Nabil</b><div class="muted small">10 yrs</div></div></div></td><td><span class="pill calm">Calm</span></td><td><b>86</b></td><td>98%</td><td>36.5°</td><td>Home</td><td>81% · now</td></tr>
+                  <tr><td><div class="row"><div class="ring sm"><div class="av">MS</div></div><div><b>Mariam Saeed</b><div class="muted small">7 yrs</div></div></div></td><td><span class="pill calm">Calm</span></td><td><b>94</b></td><td>99%</td><td>36.6°</td><td>Al Noor School</td><td>55% · 1 min</td></tr>
+                  <tr><td><div class="row"><div class="ring sm off"><div class="av">AT</div></div><div><b>Adam Tarek</b><div class="muted small">9 yrs</div></div></div></td><td><span class="pill gray">No live data</span></td><td class="muted">—</td><td class="muted">—</td><td class="muted">—</td><td class="muted">Last: Home, 9:58</td><td class="muted">Offline 47 min</td></tr>
+                </table>
+              </div>
+              <div class="col" style="gap:14px">
+                <div class="tcard"><div class="hd"><h4>Needs attention</h4><b class="small" style="color:var(--peri)">All alerts</b></div>
+                  <div class="list" style="padding:0 14px">
+                    <div class="li"><span class="ic high"><svg class="i sm"><use href="#sos"/></svg></span><div class="grow"><h4>Nour pressed SOS</h4><p>10:42 AM · mother notified</p></div><span class="pill high">New</span></div>
+                    <div class="li"><span class="ic mild"><svg class="i sm"><use href="#spark"/></svg></span><div class="grow"><h4>Lina: initial stress 20 min</h4><p>10:20 AM · AI</p></div><span class="pill high">New</span></div>
+                    <div class="li"><span class="ic mild"><svg class="i sm"><use href="#fall"/></svg></span><div class="grow"><h4>Youssef: possible fall</h4><p>6:12 AM · parent note added</p></div><span class="pill mild">In review</span></div>
+                  </div></div>
+                <div class="map" style="height:170px;border:1px solid var(--line)">
+                  <svg class="streets" viewBox="0 0 360 170" preserveAspectRatio="none"><path d="M0 60 H360 M0 130 H360 M90 0 V170 M250 0 V170 M0 10 L360 160" stroke="#fff" stroke-width="10" fill="none"/></svg>
+                  <div class="zone" style="left:120px;top:80px;width:90px;height:90px"></div><div class="zone out" style="left:280px;top:60px;width:80px;height:80px"></div>
+                  <div class="pin" style="left:115px;top:76px"><div class="ring sm"><div class="av">OH</div></div></div>
+                  <div class="pin" style="left:140px;top:98px"><div class="ring sm"><div class="av">MS</div></div></div>
+                  <div class="pin" style="left:320px;top:30px"><div class="ring sm high"><div class="av">NK</div></div></div>
+                  <div class="pin" style="left:40px;top:140px"><div class="ring sm mild"><div class="av">LF</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>متابعة مركزية لأكتر من طفل</h5><div class="reqs"><span>US-H02</span><span>FR-WEB-06</span><span>FR-WEB-07</span><span>FR-WEB-11</span><span>FR-WEB-20</span><span>UIR-WEB-04</span><span>UIR-WEB-05</span><span>NFR-PER-04</span></div></div></div>
+    </div>
+
+    <!-- child record -->
+    <div class="group">
+      <h3>ملف الطفل: القياسات، تحليل الذكاء الاصطناعي، الخط الزمني، ملاحظات الأهل</h3>
+      <p>أهم شاشة للدكتور: كل اللي حصل لنور النهارده في مكان واحد، وملاحظة الأم جنب كل حدث.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">care.assistivecare.app/children/nour-khaled</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="grp">Monitoring</div>
+            <a><svg class="i sm"><use href="#home"/></svg>Overview</a>
+            <a class="on"><svg class="i sm"><use href="#users"/></svg>Children</a>
+            <a><svg class="i sm"><use href="#map"/></svg>Live map</a>
+            <a><svg class="i sm"><use href="#bell"/></svg>Alerts<span class="n">3</span></a>
+            <div class="grp">Care</div>
+            <a><svg class="i sm"><use href="#pill"/></svg>Medicines</a>
+            <a><svg class="i sm"><use href="#chart"/></svg>Reports</a>
+            <div class="me"><div class="ring sm"><div class="av">LM</div></div><div><b>Dr. Laila Mansour</b><span>Healthcare professional</span></div></div>
+          </nav>
+          <div class="main">
+            <div class="top">
+              <div class="ring lg high"><div class="av">NK</div></div>
+              <div><h2>Nour Khaled</h2><p class="muted">5 yrs · Parent: Hoda Khaled, 010 5555 1212 · Watch AC-1052 · 52% · synced now</p></div>
+              <span class="sp"></span><span class="btn ghost sm"><svg class="i sm"><use href="#file"/></svg>Report</span><span class="btn sm"><svg class="i sm"><use href="#edit"/></svg>Edit record</span>
+            </div>
+            <div class="seg" style="width:520px"><div class="on">Today</div><div>Vitals history</div><div>Location</div><div>Medicines</div><div>Parent notes</div></div>
+            <div class="g2">
+              <div class="col" style="gap:14px">
+                <div class="tcard"><div class="hd"><h4>Heart rate and AI state, today</h4><div class="legend"><span><i style="background:var(--calm-soft);border:1px solid var(--calm)"></i>Nour's usual range</span><span><i style="background:var(--peri)"></i>Heart rate</span></div></div>
+                  <div style="padding:10px 14px">
+                    <svg viewBox="0 0 640 170" style="width:100%;height:170px" font-family="Figtree" font-size="9" fill="#6B7090">
+                      <line x1="30" y1="20" x2="640" y2="20" stroke="#E3E5F0"/><line x1="30" y1="70" x2="640" y2="70" stroke="#E3E5F0"/><line x1="30" y1="120" x2="640" y2="120" stroke="#E3E5F0"/>
+                      <text x="0" y="23">140</text><text x="0" y="73">100</text><text x="0" y="123">60</text>
+                      <rect x="30" y="65" width="610" height="30" fill="var(--calm-soft)"/>
+                      <polyline points="30,90 70,88 110,84 150,86 190,80 230,82 270,78 310,84 350,80 390,76 420,70 450,48 470,30 490,26 510,34 530,56 560,72 600,78 640,80" fill="none" stroke="var(--peri)" stroke-width="2.4"/>
+                      <circle cx="490" cy="26" r="4.5" fill="var(--high)"/>
+                      <text x="498" y="20" fill="#D9443C" font-weight="700">131 · SOS</text>
+                      <rect x="30" y="140" width="380" height="9" fill="var(--calm)"/><rect x="410" y="140" width="40" height="9" fill="var(--mild)"/><rect x="450" y="140" width="80" height="9" fill="var(--high)"/><rect x="530" y="140" width="30" height="9" fill="var(--mild)"/><rect x="560" y="140" width="80" height="9" fill="var(--calm)"/>
+                      <text x="30" y="166">7 AM</text><text x="230" y="166">9 AM</text><text x="430" y="166">10 AM</text><text x="620" y="166">11 AM</text>
+                    </svg>
+                    <p class="small muted">Bottom band: AI classification over time. Calm · initial stress · high stress. Baseline from 34 days of readings.</p>
+                  </div></div>
+                <div class="g3">
+                  <div class="kpi"><span class="label"><svg class="i sm"><use href="#heart"/></svg>Heart rate</span><b>131</b><span class="muted small">usual 80–104 bpm</span></div>
+                  <div class="kpi"><span class="label"><svg class="i sm"><use href="#drop"/></svg>SpO₂</span><b>97%</b><span class="muted small">usual 96–99%</span></div>
+                  <div class="kpi"><span class="label"><svg class="i sm"><use href="#thermo"/></svg>Temperature</span><b>37.1°</b><span class="muted small">usual 36.4–37.0°</span></div>
+                </div>
+              </div>
+              <div class="tcard"><div class="hd"><h4>Event timeline</h4><span class="select">All events<svg class="i sm"><use href="#down"/></svg></span></div>
+                <div class="tl" style="padding:12px 14px">
+                  <div class="ev"><time>10:55</time><span class="d"></span><div><h4>Parent note · Hoda</h4><p style="color:var(--ink-2)">"Crowded place. She got lost near gate 2 and calmed down once she saw me."</p></div></div>
+                  <div class="ev"><time>10:42</time><span class="d high"></span><div><h4>SOS pressed</h4><p>Near City Mall gate 2 · voice message played</p></div></div>
+                  <div class="ev"><time>10:38</time><span class="d high"></span><div><h4>Left City Mall safe zone</h4><p>230 m outside · mother notified in 4 s</p></div></div>
+                  <div class="ev"><time>10:36</time><span class="d mild"></span><div><h4>AI: high stress</h4><p>131 bpm vs usual 80–104 · confidence 0.86</p></div></div>
+                  <div class="ev"><time>08:00</time><span class="d calm"></span><div><h4>Medicine given</h4><p>Risperidone 0.5 mg · confirmed by mother</p></div></div>
+                </div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>ملف الطفل والخط الزمني</h5><div class="reqs"><span>US-H03</span><span>US-H04</span><span>US-H05</span><span>FR-WEB-04</span><span>FR-WEB-05</span><span>FR-WEB-10</span><span>FR-WEB-14</span><span>FR-WEB-15</span><span>FR-WEB-19</span><span>UIR-WEB-06</span><span>UIR-WEB-08</span><span>UIR-WEB-09</span><span>UIR-WEB-12</span></div></div></div>
+    </div>
+
+    <!-- alerts + map -->
+    <div class="group">
+      <h3>إدارة التنبيهات والخريطة المباشرة</h3>
+      <p>الدكتور بيغيّر حالة كل تنبيه (جديد، قيد المراجعة، تم الحل، إنذار كاذب)، والخريطة بتعرض كل الأطفال والمناطق الآمنة.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">care.assistivecare.app/alerts</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="grp">Monitoring</div>
+            <a><svg class="i sm"><use href="#home"/></svg>Overview</a>
+            <a><svg class="i sm"><use href="#users"/></svg>Children</a>
+            <a><svg class="i sm"><use href="#map"/></svg>Live map</a>
+            <a class="on"><svg class="i sm"><use href="#bell"/></svg>Alerts<span class="n">3</span></a>
+            <div class="grp">Care</div>
+            <a><svg class="i sm"><use href="#pill"/></svg>Medicines</a>
+            <a><svg class="i sm"><use href="#chart"/></svg>Reports</a>
+            <div class="me"><div class="ring sm"><div class="av">LM</div></div><div><b>Dr. Laila Mansour</b><span>Healthcare professional</span></div></div>
+          </nav>
+          <div class="main">
+            <div class="top"><h2>Alerts</h2><span class="sp"></span><span class="select"><svg class="i sm"><use href="#cal"/></svg>Last 7 days<svg class="i sm"><use href="#down"/></svg></span><span class="select">All children<svg class="i sm"><use href="#down"/></svg></span></div>
+            <div class="chips"><span class="chip on">All · 14</span><span class="chip">SOS · 1</span><span class="chip">Safe zone · 3</span><span class="chip">Fall · 2</span><span class="chip">AI stress · 6</span><span class="chip">Device · 2</span></div>
+            <div class="tcard">
+              <table class="t">
+                <tr><th>Alert</th><th>Child</th><th>Time</th><th>Details</th><th>Parent note</th><th>Status</th></tr>
+                <tr><td><div class="row"><span class="ic high" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center"><svg class="i sm"><use href="#sos"/></svg></span><b>SOS</b></div></td><td>Nour Khaled</td><td>Today 10:42</td><td>Near City Mall gate 2</td><td class="muted">"Crowded place…"</td><td><span class="select" style="color:var(--high)">New<svg class="i sm"><use href="#down"/></svg></span></td></tr>
+                <tr><td><div class="row"><span class="ic high" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center"><svg class="i sm"><use href="#zone"/></svg></span><b>Left safe zone</b></div></td><td>Nour Khaled</td><td>Today 10:38</td><td>City Mall · 230 m outside</td><td class="muted">—</td><td><span class="select" style="color:var(--mild)">In review<svg class="i sm"><use href="#down"/></svg></span></td></tr>
+                <tr><td><div class="row"><span class="ic mild" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center"><svg class="i sm"><use href="#spark"/></svg></span><b>AI: initial stress</b></div></td><td>Lina Farouk</td><td>Today 10:20</td><td>104 bpm · 20 min</td><td class="muted">—</td><td><span class="select" style="color:var(--high)">New<svg class="i sm"><use href="#down"/></svg></span></td></tr>
+                <tr><td><div class="row"><span class="ic mild" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center"><svg class="i sm"><use href="#fall"/></svg></span><b>Possible fall</b></div></td><td>Youssef Nabil</td><td>Today 06:12</td><td>At home</td><td class="muted">"Jumped off bed, fine"</td><td><span class="select" style="color:var(--muted)">False alarm<svg class="i sm"><use href="#down"/></svg></span></td></tr>
+                <tr><td><div class="row"><span class="ic gray" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center"><svg class="i sm"><use href="#battery"/></svg></span><b>Low battery</b></div></td><td>Lina Farouk</td><td>Today 10:05</td><td>18%</td><td class="muted">—</td><td><span class="select" style="color:var(--calm)">Resolved<svg class="i sm"><use href="#down"/></svg></span></td></tr>
+              </table>
+            </div>
+            <div class="g2e">
+              <div class="map" style="height:210px;border:1px solid var(--line)">
+                <svg class="streets" viewBox="0 0 450 210" preserveAspectRatio="none"><path d="M0 70 H450 M0 160 H450 M120 0 V210 M320 0 V210 M0 20 L450 200" stroke="#fff" stroke-width="12" fill="none"/></svg>
+                <div class="zone" style="left:150px;top:100px;width:110px;height:110px"></div><div class="zone-label" style="left:150px;top:150px">Al Noor School</div>
+                <div class="zone out" style="left:360px;top:80px;width:100px;height:100px"></div><div class="zone-label" style="left:360px;top:126px">City Mall</div>
+                <div class="pin" style="left:145px;top:92px"><div class="ring sm"><div class="av">OH</div></div></div>
+                <div class="pin" style="left:170px;top:118px"><div class="ring sm"><div class="av">MS</div></div></div>
+                <div class="pin" style="left:410px;top:40px"><div class="ring sm high"><div class="av">NK</div></div></div>
+                <div class="pin" style="left:60px;top:180px"><div class="ring sm mild"><div class="av">LF</div></div></div>
+                <div class="pin" style="left:250px;top:30px"><div class="ring sm"><div class="av">YN</div></div></div>
+              </div>
+              <div class="tcard"><div class="hd"><h4>Safe zone exits this week</h4></div>
+                <div class="list" style="padding:0 14px">
+                  <div class="li"><div class="ring sm high"><div class="av">NK</div></div><div class="grow"><h4>Left City Mall</h4><p>Today 10:38 · back in zone 10:51</p></div></div>
+                  <div class="li"><div class="ring sm"><div class="av">YN</div></div><div class="grow"><h4>Left Home</h4><p>Sun 7:20 PM · with father, parent confirmed</p></div></div>
+                  <div class="li"><div class="ring sm"><div class="av">OH</div></div><div class="grow"><h4>Left Al Noor School</h4><p>Thu 1:05 PM · school trip</p></div></div>
+                </div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>التنبيهات والخريطة</h5><div class="reqs"><span>FR-WEB-08</span><span>FR-WEB-09</span><span>FR-WEB-12</span><span>FR-WEB-13</span><span>UIR-WEB-07</span><span>UIR-WEB-10</span><span>UIR-WEB-11</span></div></div></div>
+    </div>
+
+    <!-- medicines + reports -->
+    <div class="group">
+      <h3>الأدوية والتقارير والتصدير</h3>
+      <p>مقدّم الرعاية بيشوف جدول الأدوية وسجل الإعطاء، والدكتور بيعمل تقرير لأي طفل ولأي فترة ويصدّره PDF أو CSV.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">care.assistivecare.app/reports</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="grp">Monitoring</div>
+            <a><svg class="i sm"><use href="#home"/></svg>Overview</a>
+            <a><svg class="i sm"><use href="#users"/></svg>Children</a>
+            <a><svg class="i sm"><use href="#map"/></svg>Live map</a>
+            <a><svg class="i sm"><use href="#bell"/></svg>Alerts<span class="n">3</span></a>
+            <div class="grp">Care</div>
+            <a><svg class="i sm"><use href="#pill"/></svg>Medicines</a>
+            <a class="on"><svg class="i sm"><use href="#chart"/></svg>Reports</a>
+            <div class="me"><div class="ring sm"><div class="av">LM</div></div><div><b>Dr. Laila Mansour</b><span>Healthcare professional</span></div></div>
+          </nav>
+          <div class="main">
+            <div class="top"><h2>Reports</h2><span class="sp"></span><span class="btn ghost sm"><svg class="i sm"><use href="#download"/></svg>Export CSV</span><span class="btn sm"><svg class="i sm"><use href="#download"/></svg>Export PDF</span></div>
+            <div class="row" style="gap:8px"><span class="select">Omar Hassan<svg class="i sm"><use href="#down"/></svg></span><span class="select"><svg class="i sm"><use href="#cal"/></svg>October 2026<svg class="i sm"><use href="#down"/></svg></span><span class="chip on">Vitals</span><span class="chip on">AI states</span><span class="chip on">Events</span><span class="chip on">Medicines</span><span class="chip">Location</span></div>
+            <div class="g2e">
+              <div class="tcard"><div class="hd"><h4>Time in each state, by week</h4><div class="legend"><span><i style="background:var(--calm)"></i>Calm</span><span><i style="background:var(--mild)"></i>Initial</span><span><i style="background:var(--high)"></i>High</span></div></div>
+                <div style="padding:12px 14px">
+                  <svg viewBox="0 0 420 150" style="width:100%;height:150px" font-family="Figtree" font-size="9" fill="#6B7090">
+                    <g transform="translate(20,0)"><rect x="0" y="10" width="60" height="96" fill="var(--calm)" rx="4"/><rect x="0" y="106" width="60" height="16" fill="var(--mild)"/><rect x="0" y="122" width="60" height="6" fill="var(--high)"/><text x="12" y="144">Week 1</text></g>
+                    <g transform="translate(120,0)"><rect x="0" y="10" width="60" height="88" fill="var(--calm)" rx="4"/><rect x="0" y="98" width="60" height="20" fill="var(--mild)"/><rect x="0" y="118" width="60" height="10" fill="var(--high)"/><text x="12" y="144">Week 2</text></g>
+                    <g transform="translate(220,0)"><rect x="0" y="10" width="60" height="102" fill="var(--calm)" rx="4"/><rect x="0" y="112" width="60" height="12" fill="var(--mild)"/><rect x="0" y="124" width="60" height="4" fill="var(--high)"/><text x="12" y="144">Week 3</text></g>
+                    <g transform="translate(320,0)"><rect x="0" y="10" width="60" height="106" fill="var(--calm)" rx="4"/><rect x="0" y="116" width="60" height="10" fill="var(--mild)"/><rect x="0" y="126" width="60" height="2" fill="var(--high)"/><text x="12" y="144">Week 4</text></g>
+                  </svg>
+                  <p class="small muted">High stress time fell from 5% to 2% after the new morning routine (parent note, week 2).</p>
+                </div></div>
+              <div class="tcard"><div class="hd"><h4>Medicine record</h4><span class="muted small">Caregivers see this too</span></div>
+                <table class="t">
+                  <tr><th>Medicine</th><th>Schedule</th><th>Given</th><th>Missed</th><th>On time</th></tr>
+                  <tr><td><b>Ritalin 10 mg</b></td><td>8 AM, 1 PM · school days</td><td>42</td><td style="color:var(--high)">2</td><td>95%</td></tr>
+                  <tr><td><b>Melatonin 3 mg</b></td><td>8:30 PM · daily</td><td>31</td><td>0</td><td>100%</td></tr>
+                </table>
+                <div style="padding:10px 14px;border-top:1px solid var(--line)"><span class="label">Missed doses</span><p class="small">Mon 12 Oct, 1 PM · "school trip" · Thu 22 Oct, 1 PM · no note</p></div>
+              </div>
+            </div>
+            <div class="g3">
+              <div class="kpi"><span class="label">Alerts this month</span><b>9</b><span class="muted small">1 SOS · 2 zone · 6 AI</span></div>
+              <div class="kpi"><span class="label">Average resting heart rate</span><b>74 bpm</b><span class="muted small">−3 vs September</span></div>
+              <div class="kpi"><span class="label">Events with parent notes</span><b>8 of 9</b><span class="muted small">used to review AI accuracy</span></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>التقارير والأدوية</h5><div class="reqs"><span>US-H06</span><span>US-A05</span><span>FR-WEB-16</span><span>FR-WEB-17</span><span>FR-WEB-18</span><span>FR-WEB-24</span><span>UIR-WEB-13</span><span>UIR-WEB-14</span><span>UIR-WEB-15</span></div></div></div>
+    </div>
+
+    <!-- admin -->
+    <div class="group">
+      <h3>شاشات المدير: الساعات والمستخدمين والصلاحيات</h3>
+      <p>المدير بيشوف قوائم مختلفة عن الدكتور: حالة كل ساعة وبطاريتها وآخر مزامنة، وإضافة المستخدمين وتحديد دور كل واحد.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">care.assistivecare.app/admin/users</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="grp">Records</div>
+            <a><svg class="i sm"><use href="#users"/></svg>Children</a>
+            <a><svg class="i sm"><use href="#watch"/></svg>Devices<span class="n">1</span></a>
+            <div class="grp">Administration</div>
+            <a class="on"><svg class="i sm"><use href="#user"/></svg>Users and roles</a>
+            <a><svg class="i sm"><use href="#download"/></svg>Data export</a>
+            <div class="me"><div class="ring sm off"><div class="av">SA</div></div><div><b>Samir Adel</b><span>Administrator</span></div></div>
+          </nav>
+          <div class="main">
+            <div class="top"><h2>Users and roles</h2><span class="sp"></span><span class="search"><svg class="i sm"><use href="#search"/></svg>Search users</span><span class="btn sm"><svg class="i sm"><use href="#plus"/></svg>Invite user</span></div>
+            <div class="g2">
+              <div class="tcard">
+                <table class="t">
+                  <tr><th>Name</th><th>Role</th><th>Children</th><th>Last active</th><th>Status</th></tr>
+                  <tr><td><b>Dr. Laila Mansour</b><div class="muted small">laila.mansour@hopecenter.eg</div></td><td><span class="pill peri">Healthcare professional</span></td><td>6</td><td>Now</td><td><span class="pill calm">Active</span></td></tr>
+                  <tr><td><b>Rana Ali</b><div class="muted small">rana.ali@hopecenter.eg</div></td><td><span class="pill calm">Caregiver</span></td><td>3</td><td>1 h ago</td><td><span class="pill calm">Active</span></td></tr>
+                  <tr><td><b>Mona Hassan</b><div class="muted small">Parent · mobile app</div></td><td><span class="pill gray">Parent</span></td><td>2</td><td>5 min ago</td><td><span class="pill calm">Active</span></td></tr>
+                  <tr><td><b>Dr. Ahmed Fathy</b><div class="muted small">ahmed.fathy@hopecenter.eg</div></td><td><span class="pill peri">Healthcare professional</span></td><td>4</td><td>—</td><td><span class="pill mild">Invited</span></td></tr>
+                </table>
+              </div>
+              <div class="tcard"><div class="hd"><h4>Role permissions</h4></div>
+                <table class="t">
+                  <tr><th>Permission</th><th>Admin</th><th>Doctor</th><th>Caregiver</th></tr>
+                  <tr><td>View vitals and AI results</td><td><span class="check no"></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check part">~</span></td></tr>
+                  <tr><td>Update alert status</td><td><span class="check no"></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td></tr>
+                  <tr><td>Manage medicines</td><td><span class="check no"></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td></tr>
+                  <tr><td>Manage child records and watches</td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check no"></span></td><td><span class="check no"></span></td></tr>
+                  <tr><td>Manage users and roles</td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check no"></span></td><td><span class="check no"></span></td></tr>
+                  <tr><td>Export data</td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check no"></span></td></tr>
+                </table>
+                <p class="small muted" style="padding:8px 14px">~ Caregivers see only the children assigned to them.</p>
+              </div>
+            </div>
+            <div class="tcard"><div class="hd"><h4>Devices</h4><span class="muted small">6 watches · 1 needs attention</span></div>
+              <table class="t">
+                <tr><th>Watch</th><th>Child</th><th>Parent</th><th>Connection</th><th>Battery</th><th>Last sync</th><th>Firmware</th></tr>
+                <tr><td><b>AC-0961</b></td><td>Adam Tarek</td><td>Tarek Samy</td><td><span class="pill high">Offline</span></td><td>9%</td><td style="color:var(--high)">47 min ago</td><td>2.1.0</td></tr>
+                <tr><td><b>AC-1031</b></td><td>Lina Farouk</td><td>Farouk Adel</td><td><span class="pill calm">Online</span></td><td style="color:var(--high)">18%</td><td>1 min ago</td><td>2.1.0</td></tr>
+                <tr><td><b>AC-1027</b></td><td>Omar Hassan</td><td>Mona Hassan</td><td><span class="pill calm">Online</span></td><td>64%</td><td>2 min ago</td><td>2.1.0</td></tr>
+                <tr><td><b>AC-1052</b></td><td>Nour Khaled</td><td>Hoda Khaled</td><td><span class="pill calm">Online</span></td><td>52%</td><td>Now</td><td>2.0.4</td></tr>
+              </table></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>المستخدمين والصلاحيات والساعات</h5><div class="reqs"><span>US-A01…A04</span><span>FR-WEB-20</span><span>FR-WEB-21</span><span>FR-WEB-22</span><span>FR-WEB-23</span><span>UIR-WEB-03</span><span>UIR-WEB-16</span></div></div></div>
+    </div>
+
+  </div>
+</section>

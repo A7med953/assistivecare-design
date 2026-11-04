@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AssistiveCare AI — Design Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2.7 6.3 8.4a8 8 0 1 0 11.4 0z"/></symbol>
+  <symbol id="thermo" viewBox="0 0 24 24"><path d="M14 14.8V4.5a2.5 2.5 0 0 0-5 0v10.3a4.5 4.5 0 1 0 5 0z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 9v3l1.5 1.5M16.5 17.5l-.4 3.5a2 2 0 0 1-2 1.8H9.9a2 2 0 0 1-2-1.8l-.4-3.5m0-11 .4-3.5A2 2 0 0 1 9.9 1.2h4.2a2 2 0 0 1 2 1.8l.4 3.5"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="sos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5h.01"/></symbol>
+  <symbol id="battery" viewBox="0 0 24 24"><rect x="1" y="6" width="18" height="12" rx="2"/><path d="M23 13v-2"/><path d="M5 10v4M8 10v4"/></symbol>
+  <symbol id="wifi" viewBox="0 0 24 24"><path d="M5 12.6a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 20 0M12 20h.01"/></symbol>
+  <symbol id="sync" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></symbol>
+  <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+  <symbol id="vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="fall" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m4 20 5-5 3 2 2-6 5 2M9 15l-2-5 5-2"/></symbol>
+  <symbol id="zone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></symbol>
+  <symbol id="call" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.2-6"/></symbol>
+  <symbol id="steth" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+  <symbol id="vibrate" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 9v6M21 9v6"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+</svg>
+
+<div class="board">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><span>AssistiveCare AI</span><span class="logo"></span></div>
+      <h1>ساعة ذكية وتطبيق ولوحة تحكم بيشتغلوا مع بعض عشان يطمّنوا أهل الطفل المصاب بالتوحد عليه طول الوقت</h1>
+      <p>الساعة في إيد الطفل بتقيس النبض والأكسجين والحرارة والمكان. الذكاء الاصطناعي بيقارن كل قراءة بالمعدل الطبيعي للطفل ده نفسه، ولو حصل حاجة غير معتادة، ولي الأمر بيوصله تنبيه فورًا، والدكتور بيتابع كل ده من لوحة التحكم.</p>
+      <p>اللوحة دي فيها كل شاشات المشروع حسب ملف الـ SRS: الساعة، تطبيق ولي الأمر، داشبورد ولي الأمر على الويب، الشات بوت، وداشبورد الأطباء. وتحت كل شاشة رقم المتطلب اللي بتغطيه.</p>
+      <div class="hero-actors">
+        <span>ولي الأمر</span><span>الطفل</span><span>الطبيب المختص</span><span>مقدّم الرعاية</span><span>مدير النظام</span><span>نظام الذكاء الاصطناعي</span>
+      </div>
+    </div>
+    <div class="hero-visual ui">
+      <div class="watch">
+        <div class="strap top"></div>
+        <div class="case" style="width:250px;height:250px">
+          <div class="face">
+            <svg class="ringsvg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" stroke="#23305f" stroke-width="5" fill="none"/><circle cx="50" cy="50" r="45" stroke="#23986E" stroke-width="5" fill="none" stroke-dasharray="283" stroke-dashoffset="40" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg>
+            <div class="t">10:30 · Calm</div>
+            <div class="big" style="font-size:44px">92</div>
+            <div class="lbl">bpm · usual 78–102</div>
+            <div class="row" style="gap:12px;margin-top:8px;font-size:12px;color:#C9CCE6"><span>SpO₂ 98%</span><span>36.7°</span></div>
+          </div>
+        </div>
+        <div class="strap bot"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="أقسام اللوحة">
+  <div class="wrap">
+    <a href="#idea">فكرة النظام</a>
+    <a href="#story">سيناريو حقيقي</a>
+    <a href="#watch">شاشات الساعة</a>
+    <a href="#parent">تطبيق ولي الأمر</a>
+    <a href="#bot">المساعد الذكي</a>
+    <a href="#parent-web">داشبورد ولي الأمر (ويب)</a>
+    <a href="#web">لوحة تحكم الأطباء</a>
+    <a href="#ai">الذكاء الاصطناعي</a>
+    <a href="#coverage">تغطية الملف</a>
+  </div>
+</nav>
+
+<!-- ================= IDEA ================= -->
+<section class="sec" id="idea">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>النظام مكوّن من ٤ أجزاء</h2>
+      <p>كل جزء ليه مستخدم مختلف، والبيانات بتتنقل بينهم بالترتيب ده: الساعة بتجمع، والتطبيق بيستقبل، والذكاء الاصطناعي بيحلل، والداشبورد بيعرض لفريق الرعاية.</p>
+    </div>
+    <div class="system">
+      <div class="sys-card">
+        <div class="ico"><svg class="i lg"><use href="#watch"/></svg></div>
+        <h4>الساعة الذكية</h4>
+        <div class="who">يستخدمها: الطفل</div>
+        <ul>
+          <li>تقيس النبض والأكسجين والحرارة</li>
+          <li>تحدد المكان بالـ GPS وتكشف السقوط</li>
+          <li>زرار طوارئ SOS ورسالة صوتية لو تاه</li>
+          <li>تذكير بالدواء وصوت مهدّئ من اختيار الأهل</li>
+        </ul>
+      </div>
+      <div class="sys-card">
+        <div class="ico"><svg class="i lg"><use href="#phone"/></svg></div>
+        <h4>تطبيق ولي الأمر (موبايل + ويب)</h4>
+        <div class="who">يستخدمه: ولي الأمر من الموبايل أو الكمبيوتر</div>
+        <ul>
+          <li>متابعة القياسات والمكان لحظة بلحظة</li>
+          <li>المناطق الآمنة والتنبيهات</li>
+          <li>جدول الأدوية وتأكيد إعطائها</li>
+          <li>شات بوت طبي وغذائي ومكتبة توعية</li>
+        </ul>
+      </div>
+      <div class="sys-card">
+        <div class="ico"><svg class="i lg"><use href="#spark"/></svg></div>
+        <h4>الذكاء الاصطناعي</h4>
+        <div class="who">يعمل في الخلفية</div>
+        <ul>
+          <li>يصنّف الحالة: هادئ، توتر بسيط، توتر عالي</li>
+          <li>يقارن بالمعدل الشخصي لكل طفل</li>
+          <li>يقرر إمتى يبعت تنبيه</li>
+          <li>يجاوب أسئلة الأهل من مصادر موثوقة</li>
+        </ul>
+      </div>
+      <div class="sys-card">
+        <div class="ico"><svg class="i lg"><use href="#monitor"/></svg></div>
+        <h4>لوحة تحكم فريق الرعاية (ويب)</h4>
+        <div class="who">يستخدمها: الطبيب، مقدّم الرعاية، المدير</div>
+        <ul>
+          <li>متابعة أكتر من طفل في مكان واحد</li>
+          <li>رسوم بيانية وخط زمني للأحداث</li>
+          <li>إدارة التنبيهات والتقارير والتصدير</li>
+          <li>إدارة الساعات والمستخدمين والصلاحيات</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sys-flow ui" style="direction:ltr">
+      <b>Watch</b> collects <svg class="i sm"><use href="#chev"/></svg>
+      <b>Parent app</b> receives <svg class="i sm"><use href="#chev"/></svg>
+      <b>AI</b> analyses <svg class="i sm"><use href="#chev"/></svg>
+      <b>Alerts</b> to parent <svg class="i sm"><use href="#chev"/></svg>
+      <b>Dashboard</b> for care team
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCENARIO ================= -->
+<section class="sec" id="story">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>سيناريو: عمر تاه في المول</h2>
+      <p>عشان الفكرة توضح، ده يوم حقيقي بيبيّن الأجزاء الأربعة شغالة مع بعض. كل خطوة ليها شاشة في اللوحة تحت.</p>
+    </div>
+    <div class="story">
+      <div class="step">
+        <h4>الساعة تلاحظ</h4>
+        <p>نبض عمر طلع لـ 131 وهو العادي عنده 92، والـ GPS بيقول إنه خرج من منطقة المول الآمنة.</p>
+        <div class="where">شاشة الساعة: الرئيسية</div>
+      </div>
+      <div class="step">
+        <h4>الذكاء الاصطناعي يحلل</h4>
+        <p>بيقارن القراءة بالمعدل الشخصي لعمر، ويصنّفها «توتر عالي»، ومع خروجه من المنطقة يقرر يبعت تنبيه.</p>
+        <div class="where">قسم الذكاء الاصطناعي</div>
+      </div>
+      <div class="step">
+        <h4>الساعة تساعد عمر</h4>
+        <p>بتشغّل الصوت المهدّئ، ولو داس SOS بتشغّل رسالة ماما الصوتية: «اسمي عمر، كلّموا ماما».</p>
+        <div class="where">شاشات الساعة: SOS والرسالة الصوتية</div>
+      </div>
+      <div class="step">
+        <h4>منى (الأم) يوصلها تنبيه</h4>
+        <p>تنبيه طوارئ فيه مكان عمر على الخريطة، تفتح الخريطة وتروح له، وبعدها تكتب ملاحظة: «كان في مكان زحمة».</p>
+        <div class="where">التطبيق: الطوارئ، الخريطة، الملاحظات</div>
+      </div>
+      <div class="step">
+        <h4>د. ليلى تراجع</h4>
+        <p>في لوحة التحكم تشوف الحدث في الخط الزمني لعمر مع ملاحظة الأم، وتغيّر حالة التنبيه لـ «تمت المراجعة».</p>
+        <div class="where">الداشبورد: ملف الطفل والتنبيهات</div>
+      </div>
+    </div>
+  </div>
+</section>

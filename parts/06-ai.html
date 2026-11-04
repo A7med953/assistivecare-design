@@ -1,0 +1,91 @@
+
+<!-- ================= AI ================= -->
+<section class="sec" id="ai">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>الذكاء الاصطناعي: بيعمل إيه وبيظهر فين</h2>
+      <p>الذكاء الاصطناعي مالوش شاشة لوحده، نتايجه بتظهر جوه التطبيق والداشبورد. ونتايجه دايمًا معروضة كـ «مساعدة في القرار» مش تشخيص طبي.</p>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-card">
+        <h4>تصنيف الحالة</h4>
+        <p>بياخد النبض والأكسجين والحرارة والحركة ويصنّف الطفل لواحدة من ٣ حالات حسب تصنيفات الداتا. اللون ده هو لون الحلقة في كل الشاشات.</p>
+        <div class="states ui">
+          <div><i style="border-color:var(--calm)"></i>Calm</div>
+          <div><i style="border-color:var(--mild)"></i>Initial stress</div>
+          <div><i style="border-color:var(--high)"></i>High stress</div>
+        </div>
+        <div class="reqs"><span>FR-AI-01</span><span>FR-AI-02</span></div>
+      </div>
+      <div class="ai-card">
+        <h4>المعدل الشخصي لكل طفل</h4>
+        <p>نبض ١٠٥ ممكن يكون عادي لطفل وعالي لطفل تاني. عشان كده النظام بيتعلم المعدل الطبيعي لكل طفل من قراءاته، ويقارن بيه هو مش برقم ثابت.</p>
+        <svg viewBox="0 0 260 90" style="width:100%;height:90px;direction:ltr">
+          <rect x="0" y="28" width="260" height="30" fill="var(--calm-soft)"/>
+          <polyline points="0,46 30,44 60,48 90,42 120,45 150,40 170,14 190,18 210,42 260,44" fill="none" stroke="var(--peri)" stroke-width="2.4"/>
+          <circle cx="170" cy="14" r="4.5" fill="var(--high)"/>
+          <text x="164" y="10" text-anchor="end" font-size="9" font-family="Figtree" font-weight="700" fill="#D9443C">unusual for Omar</text>
+          <text x="4" y="72" font-size="9" font-family="Figtree" fill="#23986E" font-weight="700">Omar's baseline, 21 days</text>
+        </svg>
+        <div class="reqs"><span>FR-AI-03</span><span>FR-AI-04</span><span>FR-AI-05</span><span>NFR-ACC-02</span></div>
+      </div>
+      <div class="ai-card">
+        <h4>قرار التنبيه</h4>
+        <p>نتيجة النموذج + قواعد ثابتة = قرار. مثلًا: توتر عالي لوحده يبعت تنبيه عادي، لكن توتر عالي + خروج من منطقة آمنة يبعت تنبيه طوارئ.</p>
+        <div class="ui" style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+          <div class="row" style="gap:6px"><span class="pill mild">High stress</span>only <svg class="i sm"><use href="#chev"/></svg><span class="pill peri">Normal alert</span></div>
+          <div class="row" style="gap:6px"><span class="pill mild">High stress</span>+<span class="pill high">Left zone</span><svg class="i sm"><use href="#chev"/></svg><span class="pill high">Emergency</span></div>
+          <div class="row" style="gap:6px"><span class="pill high">SOS</span>or<span class="pill high">Fall</span><svg class="i sm"><use href="#chev"/></svg><span class="pill high">Emergency</span></div>
+        </div>
+        <div class="reqs"><span>FR-AI-06</span><span>FR-AI-07</span><span>FR-AI-08</span></div>
+      </div>
+      <div class="ai-card">
+        <h4>التعلّم من ملاحظات الأهل</h4>
+        <p>كل ملاحظة الأم بتكتبها («كان في مكان زحمة»، «كان بيلعب») بتتسجل مع الحدث، وبتستخدم في مراجعة دقة النموذج وتحديثه بشكل دوري.</p>
+        <div class="reqs"><span>FR-AI-09</span><span>FR-AI-10</span><span>FR-AI-11</span></div>
+      </div>
+      <div class="ai-card">
+        <h4>الشات بوت من مصادر موثوقة</h4>
+        <p>قبل ما يجاوب، بيدوّر في قاعدة معرفة فيها كتب ومقالات عن التوحد والتغذية، ويكتب المصدر تحت الإجابة.</p>
+        <div class="reqs"><span>FR-AI-12</span><span>FR-AI-13</span><span>FR-AI-14</span><span>FR-AI-16</span></div>
+      </div>
+      <div class="ai-card">
+        <h4>حدود واضحة</h4>
+        <p>كل تنبيه من الذكاء الاصطناعي وكل إجابة من الشات بوت مكتوب جنبها إنها مش تشخيص ومش بديل عن الدكتور أو أخصائي التغذية.</p>
+        <div class="reqs"><span>FR-AI-15</span><span>NFR-SAF-01</span><span>NFR-SAF-02</span><span>NFR-SAF-03</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COVERAGE ================= -->
+<section class="sec" id="coverage">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>تغطية ملف الـ SRS</h2>
+      <p>كل وحدة في جدول التتبع (Traceability) في آخر الملف ليها شاشة أو أكتر في اللوحة دي.</p>
+    </div>
+    <div class="coverage">
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>متابعة الساعة</b> · ٧ شاشات للساعة (US-C01…C03)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>تسجيل الدخول</b> · موبايل وويب (US-P01, US-H01, US-A01)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>ملف الطفل</b> · التطبيق والداشبورد (US-P02, US-A03)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>تتبع المكان</b> · مباشر وسجل (US-P03, US-P04)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>المناطق الآمنة</b> · إضافة وتعديل وحذف (US-P06)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>تنبيهات الطوارئ</b> · SOS وسقوط وخروج من منطقة (US-P07, US-C02)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>الأدوية</b> · جدول وتأكيد وسجل (US-P08, US-P09, US-H06)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>متابعة الذكاء الاصطناعي</b> · تصنيف وتاريخ وتحليل (US-P10, US-P11, US-H02, US-H03)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>الشات بوت</b> · طبي وغذائي بمصادر (US-P15)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>المكتبة التوعوية</b> · ٤ تصنيفات (US-P16)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>إدارة الداشبورد</b> · أدوار وصلاحيات (US-H01…H05, US-A01…A05)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>التقارير والتصدير</b> · PDF و CSV (US-A05, US-H04)</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">AssistiveCare AI · لوحة تصميم المشروع · مبنية على ملف AssistiveCare_SRS.pdf · نوفمبر ٢٠٢٦</div>
+</footer>
+
+</div>
+</body>
+</html>
