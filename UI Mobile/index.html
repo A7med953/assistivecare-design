@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AssistiveCare AI — تطبيق الموبايل</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+body{background:#d9e2db;min-height:100vh;display:grid;place-items:center}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:46px;border:10px solid #1d2420;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.sb{display:flex;justify-content:space-between;padding:12px 26px 4px;font-size:13px;font-weight:700;flex:none}
+.hd{display:flex;align-items:center;gap:10px;padding:8px 18px 10px;flex:none}
+.hd .h2{flex:1}
+.scr{flex:1;overflow-y:auto;padding:4px 16px 18px;display:flex;flex-direction:column;gap:14px}
+.tb{display:flex;justify-content:space-around;border-top:1px solid var(--line);background:#fff;padding:8px 4px 18px;flex:none}
+.tb a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);min-width:56px;position:relative}
+.tb a svg{width:22px;height:22px}.tb a.on{color:var(--pri-d);font-weight:700}
+.tb .dot{position:absolute;top:-2px;left:16px;background:var(--red);color:#fff;border-radius:99px;font-size:10px;padding:0 5px}
+.card{padding:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.map{height:300px;border-radius:var(--r);background:#dfe8df;background-image:linear-gradient(#cfdccf 2px,transparent 2px),linear-gradient(90deg,#cfdccf 2px,transparent 2px);background-size:44px 44px;position:relative;overflow:hidden;flex:none}
+.ring{position:absolute;width:190px;height:190px;border-radius:50%;border:2px dashed var(--pri);background:rgba(111,143,124,.15);top:50px;right:90px}
+.pin{position:absolute;top:120px;right:160px;width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--red);display:grid;place-items:center;font-weight:700}
+.fab{position:absolute;bottom:96px;left:18px;width:58px;height:58px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(79,111,92,.4);z-index:5}
+.cd{font-size:64px;font-weight:700;color:var(--red);text-align:center;font-variant-numeric:tabular-nums}
+.more a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;font-weight:600}
+.modal{position:absolute}
+.legend{position:fixed;top:16px;right:16px;max-width:240px;font-size:13px}
+@media(max-width:480px){body{display:block;background:var(--bg)}.phone{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}.legend{display:none}}
+</style>
+</head>
+<body>
+<div class="card legend"><b>AssistiveCare AI — موبايل</b><div class="mut">ديمو تفاعلي. كل الصفحات شغالة والبيانات محلية. <a href="../UI%20Web/" style="color:var(--pri-d);font-weight:700">افتح نسخة الويب ←</a></div></div>
+<div class="phone"><div class="sb"><span>9:41</span><span>📶 🔋</span></div><div id="root" style="flex:1;display:flex;flex-direction:column;min-height:0"></div></div>
+<script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+<script src="../shared/data.js"></script>
+<script src="../shared/views.js"></script>
+<script>
+const C = AC.child, V = AC.vitals;
+const TABS = [["home", "الرئيسية", "house"], ["location", "الموقع", "map-pin"], ["chat", "المساعد", "bot"], ["alerts", "التنبيهات", "bell"], ["more", "المزيد", "layout-grid"]];
+const TITLES = { home: "سلامة " + C.name.split(" ")[0], location: "الموقع المباشر", chat: "المساعد الذكي", alerts: "التنبيهات", more: "المزيد", activity: "النشاط والصحة", library: "مكتبة التوحد", meds: "الأدوية", profile: "الملف والإعدادات", child: "ملف الطفل", sos: "استغاثة SOS", watch: "الساعة الذكية", reports: "التقارير", contacts: "جهات الطوارئ" };
+const unread = () => AC.alerts.filter(a => !a.read).length;
+const back = p => `<a href="#${p}" class="ico" style="background:transparent">${ic("arrow-right")}</a>`;
+function frame(page, body, opts = {}) {
+  const tabKey = TABS.find(t => t[0] === page) ? page : (opts.tab || "more");
+  return `<div class="hd">${opts.back ? back(opts.back) : ""}<div class="h2">${TITLES[page]}</div>
+    <a href="#alerts" class="ico" style="background:#fff">${ic("bell")}</a><a href="#profile" class="av" style="width:38px;height:38px">${AC.parent.avatar}</a></div>
+    <div class="scr" id="scr">${body}</div>
+    ${page === "home" ? `<a href="#chat" class="fab" aria-label="المساعد الذكي">${ic("bot")}</a>` : ""}
+    <nav class="tb">${TABS.map(t => `<a href="#${t[0]}" class="${tabKey === t[0] ? "on" : ""}">${ic(t[2])}${t[1]}${t[0] === "alerts" && unread() ? `<span class="dot">${unread()}</span>` : ""}</a>`).join("")}</nav>`;
+}
+function ack(id) { AC.alerts.find(a => a.id === id).read = true; render(); }
+let sosT;
+
+const P = {
+onboard: () => `<div class="scr" style="justify-content:center;text-align:center;gap:18px;padding:24px">
+  <div class="ico" style="margin:auto;width:60px;height:60px;background:var(--pri);color:#fff">${ic("shield-check")}</div>
+  <div class="h1" style="font-size:28px">راحة بال،<br><span style="color:var(--pri)">ودايمًا على اتصال</span></div>
+  <div class="mut">متابعة سلامة وصحة طفلك لحظة بلحظة من الساعة الذكية.</div>
+  <div style="font-size:90px">🧒</div>
+  <div class="col" style="text-align:right">${[["map-pin", "تتبع لحظي", "موقع دقيق وتنبيه عند الخروج من المنطقة الآمنة"], ["heart-pulse", "تحليلات صحية", "نبض ونشاط من الساعة الذكية"], ["bot", "مساعد ذكي ومكتبة", "إجابات فورية وكتب متخصصة في التوحد"]].map(f => `<div class="row card"><div class="ico">${ic(f[0])}</div><div><b>${f[1]}</b><div class="mut">${f[2]}</div></div></div>`).join("")}</div>
+  <a href="#login" class="btn block">ابدأ الآن ${ic("arrow-left")}</a></div>`,
+
+login: () => `<div class="scr" style="justify-content:center;gap:16px;padding:24px">
+  <div style="text-align:center"><div class="ico" style="margin:auto;width:56px;height:56px">${ic("shield-check")}</div><div class="h1" style="margin-top:10px">أهلًا بعودتك</div><div class="mut">متابعة أحبابك على بعد خطوة آمنة.</div></div>
+  <div class="card col"><label class="f">البريد الإلكتروني<input class="input" value="sara@example.com"></label><label class="f">كلمة المرور<input class="input" type="password" value="12345678"></label>
+  <a href="#home" class="btn block">تسجيل الدخول ${ic("arrow-left")}</a><button class="btn ghost block">${ic("fingerprint")} الدخول بالبصمة</button></div>
+  <div class="mut" style="text-align:center">مش عندك حساب؟ <b style="color:var(--pri-d)">سجّل الآن</b></div>
+  <div class="row mut" style="justify-content:center;font-size:12px">${ic("lock")} مشفّر · بيانات تجريبية محلية</div></div>`,
+
+home: () => frame("home", `
+  <div class="card" style="background:var(--soft);text-align:center"><div class="av" style="width:72px;height:72px;font-size:28px;margin:auto">${C.avatar}</div>
+   <div class="h2" style="margin-top:8px">${C.name.split(" ")[0]} بخير ونشِط</div><div class="mut">${ic("map-pin")} ${C.school} · داخل المنطقة الآمنة</div>
+   <div class="between card" style="margin-top:10px;padding:10px"><div class="row">${ic("watch")}<span class="mut">CareWatch v2 · ${V.battery}٪</span></div><span class="chip grn">متصلة</span></div></div>
+  <div class="between"><b>المؤشرات الحيوية</b><a href="#activity" class="mut">التفاصيل</a></div>
+  <div class="g3">${[["heart", "النبض", V.hr, "red"], ["footprints", "الخطوات", fmt(V.steps), ""], ["brain", "التوتر", V.stress, "blu"]].map(s => `<a href="#activity" class="card" style="padding:10px"><div class="ico ${s[3]}" style="width:32px;height:32px">${ic(s[0])}</div><div class="h3" style="margin-top:6px">${s[2]}</div><div class="mut" style="font-size:11px">${s[1]}</div></a>`).join("")}</div>
+  <div class="card"><div class="between"><b>جدول اليوم</b><a href="#meds" class="mut">الكل</a></div><div class="list">${AC.meds.slice(0, 3).map(m => `<div class="li"><div class="ico" style="width:34px;height:34px">${ic("pill")}</div><div class="grow"><b style="font-size:14px">${m.name}</b><div class="mut">${m.time}</div></div>${ic(m.done ? "circle-check" : "circle")}</div>`).join("")}</div></div>
+  <a href="#chat" class="card row" style="background:linear-gradient(135deg,#6f8f7c,#4f6f5c);color:#fff"><div class="ico" style="background:rgba(255,255,255,.2);color:#fff">${ic("sparkles")}</div><div class="grow"><b>اسأل المساعد الذكي</b><div style="font-size:12px;opacity:.85">"إزاي أهدّي أحمد وقت النوبة؟"</div></div>${ic("chevron-left")}</a>
+  <div class="card"><div class="between"><b>آخر التنبيهات</b><span class="chip red">${unread()} جديد</span></div><div class="list">${AC.alerts.slice(0, 2).map(a => `<a href="#alerts" class="li"><div class="ico ${alertCls[a.type]}" style="width:34px;height:34px">${ic(alertIco[a.icon])}</div><div class="grow"><b style="font-size:14px">${a.title}</b><div class="mut">${a.time}</div></div></a>`).join("")}</div></div>
+  <div class="card" style="background:var(--red-l);text-align:center"><b style="color:var(--red)">بروتوكول الطوارئ</b><div class="mut">إبلاغ كل جهات الطوارئ فورًا.</div><a href="#sos" class="btn red block" style="margin-top:10px">${ic("siren")} SOS استغاثة</a></div>`),
+
+activity: () => frame("activity", `<div class="tabs"><button class="on">يوم</button><button>أسبوع</button><button>شهر</button></div>
+  <div class="g2"><div class="card"><div class="mut">متوسط النبض</div><div class="big">${V.hr} <small class="mut">ن/د</small></div></div><div class="card"><div class="mut">الخطوات</div><div class="big">${fmt(V.steps)}</div></div><div class="card"><div class="mut">الأكسجين</div><div class="big">${V.spo2}٪</div></div><div class="card"><div class="mut">الحرارة</div><div class="big">${V.temp}°</div></div></div>
+  <div class="card"><b>اتجاه ضربات القلب</b>${lineChart(AC.hrSeries, AC.hrLabels, 150)}</div>
+  <div class="card"><b>الحركة الأسبوعية</b><div style="margin-top:10px">${barChart(AC.weekSteps, AC.weekLabels, 140)}</div></div>
+  <b>رؤى النشاط</b>${AC.insights.map(i => `<div class="card row" style="align-items:flex-start"><div class="ico">${ic("lightbulb")}</div><div><b>${i.title}</b><div class="mut">${i.text}</div></div></div>`).join("")}
+  <div class="note">للمعلومات فقط، وليست تشخيصًا طبيًا.</div>`, { back: "home", tab: "home" }),
+
+location: () => frame("location", `<div class="card row"><div class="av">${C.avatar}</div><div class="grow"><b>${C.name.split(" ")[0]} في الطريق</b><div class="mut">آخر تحديث من دقيقتين</div></div><span class="chip grn">${V.battery}٪</span></div>
+  <div class="map"><div class="ring"></div><div class="pin">${C.avatar}</div></div>
+  <div class="between"><b>المناطق الآمنة</b><button class="chip">${ic("plus")} إضافة</button></div>
+  ${AC.zones.map((z, i) => `<div class="card row"><div class="ico">${ic(i ? "school" : "house")}</div><div class="grow"><b>${z.name}</b><div class="mut">${z.addr}</div></div><button class="tog ${z.on ? "on" : ""}" onclick="AC.zones[${i}].on=!AC.zones[${i}].on;render()" aria-label="تفعيل"></button></div>`).join("")}
+  <b>سجل التحركات</b><div class="card list">${AC.timeline.map(t => `<div class="li"><div class="grow"><b style="font-size:14px">${t.place}</b><div class="mut">${t.s}</div></div><span class="mut">${t.t}</span></div>`).join("")}</div>`),
+
+alerts: () => frame("alerts", `<div class="tabs"><button class="on">الكل</button><button>غير مقروء</button><button>حرج</button></div>
+  ${AC.alerts.map(a => `<div class="card" style="${a.read ? "" : "border-color:#efcfcb;background:#fffaf9"}"><div class="row" style="align-items:flex-start"><div class="ico ${alertCls[a.type]}">${ic(alertIco[a.icon])}</div><div class="grow"><div class="between"><b>${a.title}</b>${a.read ? "" : `<span class="chip red">جديد</span>`}</div><div class="mut" style="font-size:12px">${a.time} · ${alertLbl[a.type]}</div><div style="font-size:14px;margin-top:4px">${a.text}</div></div></div>
+  ${a.read ? `<div class="mut" style="margin-top:8px">${ic("check")} تم الاطلاع</div>` : `<button class="btn ghost sm block" style="margin-top:10px" onclick="ack(${a.id})">${ic("check")} تأكيد الاستلام</button>`}</div>`).join("")}`),
+
+chat: () => frame("chat", `<div style="flex:1;display:flex;flex-direction:column;min-height:100%">${chatbotView(true)}</div>`),
+
+library: () => frame("library", libraryView(2), { back: "more" }),
+
+meds: () => frame("meds", `<div class="card"><div class="between"><b>الالتزام اليوم</b><b>${AC.meds.filter(m => m.done).length}/${AC.meds.length}</b></div><div class="bar" style="margin-top:8px"><i style="width:${AC.meds.filter(m => m.done).length / AC.meds.length * 100}%"></i></div></div>
+  ${AC.meds.map((m, i) => `<div class="card row"><div class="ico ${m.done ? "" : "amb"}">${ic("pill")}</div><div class="grow"><b>${m.name}</b><div class="mut">${m.dose} · ${m.time}</div></div><button class="btn sm ${m.done ? "ghost" : ""}" onclick="AC.meds[${i}].done=!AC.meds[${i}].done;render()">${m.done ? "✓" : "تم"}</button></div>`).join("")}
+  <button class="btn ghost block">${ic("plus")} إضافة دواء</button>`, { back: "more" }),
+
+child: () => frame("child", `<div class="card" style="text-align:center;background:var(--soft)"><div class="av" style="width:76px;height:76px;font-size:30px;margin:auto">${C.avatar}</div><div class="h2" style="margin-top:8px">${C.name}</div><div class="mut">${C.age} سنوات · ${C.school}</div><span class="chip" style="margin-top:6px">${C.diagnosis}</span></div>
+  <div class="g2">${[["الدم", C.blood], ["الوزن", C.weight + " كجم"], ["الطول", C.height + " سم"], ["الحرارة", V.temp + "°"]].map(x => `<div class="card"><div class="mut">${x[0]}</div><b>${x[1]}</b></div>`).join("")}</div>
+  <div class="card"><b>الحساسية والاحتياجات الحسية</b><div class="col" style="gap:6px;margin-top:8px">${C.sensitivities.map(s => `<span class="chip amb" style="width:fit-content">${s}</span>`).join("")}</div></div>`, { back: "more" }),
+
+contacts: () => frame("contacts", `${AC.contacts.map(c => `<div class="card row"><div class="av">${c.name[0]}</div><div class="grow"><b>${c.name}</b><div class="mut">${c.rel} · ${c.phone}</div></div><a class="ico" href="tel:">${ic("phone")}</a></div>`).join("")}<button class="btn ghost block">${ic("plus")} إضافة جهة اتصال</button>`, { back: "profile" }),
+
+watch: () => frame("watch", `<div class="card" style="text-align:center"><div class="ico" style="margin:auto;width:70px;height:70px">${ic("watch")}</div><div class="h2">CareWatch v2</div><span class="chip grn">متصلة · ${V.battery}٪</span><div class="mut" style="margin-top:6px">آخر مزامنة منذ دقيقتين</div></div>
+  <div class="card">${["اكتشاف السقوط", "رصد الحركة غير المعتادة", "تنبيهات حسية هادئة", "تتبع GPS المستمر", "وضع المدرسة"].map((s, i) => `<div class="li"><span class="grow">${s}</span><span class="tog ${i < 4 ? "on" : ""}" onclick="this.classList.toggle('on')"></span></div>`).join("")}</div>
+  <button class="btn ghost block">${ic("refresh-cw")} مزامنة الآن</button>`, { back: "more" }),
+
+reports: () => frame("reports", `<div class="card"><b>ملخص الأسبوع</b><div style="margin-top:10px">${barChart(AC.weekSteps, AC.weekLabels, 130)}</div></div>
+  ${[["التقرير الأسبوعي", "22–28 نوفمبر"], ["تقرير الطبيب", "للمشاركة مع د. خالد"], ["تقرير المدرسة", "سلوك وحضور"]].map(r => `<div class="card row"><div class="ico">${ic("file-text")}</div><div class="grow"><b>${r[0]}</b><div class="mut">${r[1]}</div></div>${ic("download")}</div>`).join("")}`, { back: "more" }),
+
+more: () => frame("more", `<div class="card g3 more" style="gap:16px 8px">${[["activity", "النشاط", "activity"], ["library", "المكتبة", "library"], ["chat", "المساعد", "bot"], ["meds", "الأدوية", "pill"], ["child", "ملف الطفل", "baby"], ["reports", "التقارير", "file-text"], ["watch", "الساعة", "watch"], ["contacts", "الطوارئ", "phone"], ["profile", "الإعدادات", "settings"]].map(x => `<a href="#${x[0]}"><div class="ico" style="width:52px;height:52px">${ic(x[2])}</div>${x[1]}</a>`).join("")}</div>
+  <a href="#library" class="card row" style="background:var(--soft)"><div class="cover" style="background:${AC.books[0].color};width:70px;padding:8px;flex:none"><small></small><b style="font-size:10px">${AC.books[0].title}</b><small></small></div><div class="grow"><b>جديد في المكتبة</b><div class="mut">${AC.books.length} كتب متخصصة في التوحد للأهل</div></div>${ic("chevron-left")}</a>
+  <a href="#sos" class="btn red block">${ic("siren")} استغاثة SOS</a>`),
+
+profile: () => frame("profile", `<div class="card" style="text-align:center"><div class="av" style="width:70px;height:70px;font-size:26px;margin:auto">${AC.parent.avatar}</div><div class="h2" style="margin-top:6px">${AC.parent.name}</div><div class="mut">مقدّم الرعاية الأساسي</div></div>
+  ${[["الصحة والرعاية", [["pill", "جدول الأدوية", "meds"], ["heart-pulse", "حدود المؤشرات الحيوية", "activity"], ["file-text", "سجلات الرعاية", "reports"]]], ["الأمان والطوارئ", [["phone", "جهات اتصال الطوارئ", "contacts"], ["map-pin", "المناطق الآمنة", "location"], ["watch", "الساعة الذكية", "watch"]]], ["الحساب والدعم", [["bot", "المساعد الذكي", "chat"], ["library", "مكتبة التوحد", "library"], ["log-out", "تسجيل الخروج", "login"]]]].map(g => `<div class="mut" style="font-weight:700">${g[0]}</div><div class="card list" style="padding:4px 14px">${g[1].map(x => `<a href="#${x[2]}" class="li"><div class="ico" style="width:34px;height:34px">${ic(x[0])}</div><span class="grow">${x[1]}</span>${ic("chevron-left")}</a>`).join("")}</div>`).join("")}
+  <div class="mut" style="text-align:center;font-size:12px">AssistiveCare AI · الإصدار التجريبي 2.0</div>`, { back: "more" }),
+
+sos: () => frame("sos", `<div style="text-align:center" class="col"><div class="ico red" style="margin:auto;width:76px;height:76px">${ic("siren")}</div><div class="h1">تأكيد إشارة الاستغاثة</div><div class="mut">هيتم إرسال الإشارة لجهات الطوارئ خلال...</div>
+  <div class="cd" id="cd">0:10</div></div>
+  <div class="card row"><div class="ico">${ic("map-pin")}</div><div class="grow"><b>الموقع الحالي</b><div class="mut">طريق خريص الفرعي</div></div><span class="chip grn">GPS</span></div>
+  <div class="card list" style="padding:4px 14px">${AC.contacts.map(c => `<div class="li"><div class="av" style="width:34px;height:34px">${c.name[0]}</div><span class="grow">${c.name} <span class="mut">${c.rel}</span></span></div>`).join("")}</div>
+  <button class="btn red block" onclick="sosSend()">إرسال الإشارة الآن</button><a href="#home" class="btn ghost block">${ic("x")} إلغاء</a>`, { back: "home", tab: "home" })
+};
+function sosSend() { clearInterval(sosT); const c = $("#cd"); if (c) { c.textContent = "✓ تم"; c.style.color = "var(--grn)"; } }
+function render() {
+  clearInterval(sosT);
+  const page = location.hash.slice(1) || "onboard";
+  $("#root").innerHTML = (P[page] || P.home)();
+  lucide.createIcons(); chatScroll();
+  if (page === "sos") { let s = 10; sosT = setInterval(() => { s--; const c = $("#cd"); if (!c) return clearInterval(sosT); c.textContent = "0:" + String(s).padStart(2, "0"); if (!s) sosSend(); }, 1000); }
+}
+addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>

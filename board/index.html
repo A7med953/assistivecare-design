@@ -1,0 +1,1555 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AssistiveCare AI — Design Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2.7 6.3 8.4a8 8 0 1 0 11.4 0z"/></symbol>
+  <symbol id="thermo" viewBox="0 0 24 24"><path d="M14 14.8V4.5a2.5 2.5 0 0 0-5 0v10.3a4.5 4.5 0 1 0 5 0z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 9v3l1.5 1.5M16.5 17.5l-.4 3.5a2 2 0 0 1-2 1.8H9.9a2 2 0 0 1-2-1.8l-.4-3.5m0-11 .4-3.5A2 2 0 0 1 9.9 1.2h4.2a2 2 0 0 1 2 1.8l.4 3.5"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="sos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5h.01"/></symbol>
+  <symbol id="battery" viewBox="0 0 24 24"><rect x="1" y="6" width="18" height="12" rx="2"/><path d="M23 13v-2"/><path d="M5 10v4M8 10v4"/></symbol>
+  <symbol id="wifi" viewBox="0 0 24 24"><path d="M5 12.6a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 20 0M12 20h.01"/></symbol>
+  <symbol id="sync" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></symbol>
+  <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+  <symbol id="vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="fall" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m4 20 5-5 3 2 2-6 5 2M9 15l-2-5 5-2"/></symbol>
+  <symbol id="zone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></symbol>
+  <symbol id="call" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.2-6"/></symbol>
+  <symbol id="steth" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+  <symbol id="vibrate" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 9v6M21 9v6"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+</svg>
+
+<div class="board">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><span>AssistiveCare AI</span><span class="logo"></span></div>
+      <h1>ساعة ذكية وتطبيق ولوحة تحكم بيشتغلوا مع بعض عشان يطمّنوا أهل الطفل المصاب بالتوحد عليه طول الوقت</h1>
+      <p>الساعة في إيد الطفل بتقيس النبض والأكسجين والحرارة والمكان. الذكاء الاصطناعي بيقارن كل قراءة بالمعدل الطبيعي للطفل ده نفسه، ولو حصل حاجة غير معتادة، ولي الأمر بيوصله تنبيه فورًا، والدكتور بيتابع كل ده من لوحة التحكم.</p>
+      <p>اللوحة دي فيها كل شاشات المشروع حسب ملف الـ SRS: الساعة، تطبيق ولي الأمر، داشبورد ولي الأمر على الويب، الشات بوت، وداشبورد الأطباء. وتحت كل شاشة رقم المتطلب اللي بتغطيه.</p>
+      <div class="hero-actors">
+        <span>ولي الأمر</span><span>الطفل</span><span>الطبيب المختص</span><span>مقدّم الرعاية</span><span>مدير النظام</span><span>نظام الذكاء الاصطناعي</span>
+      </div>
+    </div>
+    <div class="hero-visual ui">
+      <div class="watch">
+        <div class="strap top"></div>
+        <div class="case" style="width:250px;height:250px">
+          <div class="face">
+            <svg class="ringsvg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" stroke="#23305f" stroke-width="5" fill="none"/><circle cx="50" cy="50" r="45" stroke="#23986E" stroke-width="5" fill="none" stroke-dasharray="283" stroke-dashoffset="40" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg>
+            <div class="t">10:30 · Calm</div>
+            <div class="big" style="font-size:44px">92</div>
+            <div class="lbl">bpm · usual 78–102</div>
+            <div class="row" style="gap:12px;margin-top:8px;font-size:12px;color:#C9CCE6"><span>SpO₂ 98%</span><span>36.7°</span></div>
+          </div>
+        </div>
+        <div class="strap bot"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="أقسام اللوحة">
+  <div class="wrap">
+    <a href="#idea">فكرة النظام</a>
+    <a href="#story">سيناريو حقيقي</a>
+    <a href="#watch">شاشات الساعة</a>
+    <a href="#parent">تطبيق ولي الأمر</a>
+    <a href="#bot">المساعد الذكي</a>
+    <a href="#parent-web">داشبورد ولي الأمر (ويب)</a>
+    <a href="#web">لوحة تحكم الأطباء</a>
+    <a href="#ai">الذكاء الاصطناعي</a>
+    <a href="#coverage">تغطية الملف</a>
+  </div>
+</nav>
+
+<!-- ================= IDEA ================= -->
+<section class="sec" id="idea">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>النظام مكوّن من ٤ أجزاء</h2>
+      <p>كل جزء ليه مستخدم مختلف، والبيانات بتتنقل بينهم بالترتيب ده: الساعة بتجمع، والتطبيق بيستقبل، والذكاء الاصطناعي بيحلل، والداشبورد بيعرض لفريق الرعاية.</p>
+    </div>
+    <div class="system">
+      <div class="sys-card">
+        <div class="ico"><svg class="i lg"><use href="#watch"/></svg></div>
+        <h4>الساعة الذكية</h4>
+        <div class="who">يستخدمها: الطفل</div>
+        <ul>
+          <li>تقيس النبض والأكسجين والحرارة</li>
+          <li>تحدد المكان بالـ GPS وتكشف السقوط</li>
+          <li>زرار طوارئ SOS ورسالة صوتية لو تاه</li>
+          <li>تذكير بالدواء وصوت مهدّئ من اختيار الأهل</li>
+        </ul>
+      </div>
+      <div class="sys-card">
+        <div class="ico"><svg class="i lg"><use href="#phone"/></svg></div>
+        <h4>تطبيق ولي الأمر (موبايل + ويب)</h4>
+        <div class="who">يستخدمه: ولي الأمر من الموبايل أو الكمبيوتر</div>
+        <ul>
+          <li>متابعة القياسات والمكان لحظة بلحظة</li>
+          <li>المناطق الآمنة والتنبيهات</li>
+          <li>جدول الأدوية وتأكيد إعطائها</li>
+          <li>شات بوت طبي وغذائي ومكتبة توعية</li>
+        </ul>
+      </div>
+      <div class="sys-card">
+        <div class="ico"><svg class="i lg"><use href="#spark"/></svg></div>
+        <h4>الذكاء الاصطناعي</h4>
+        <div class="who">يعمل في الخلفية</div>
+        <ul>
+          <li>يصنّف الحالة: هادئ، توتر بسيط، توتر عالي</li>
+          <li>يقارن بالمعدل الشخصي لكل طفل</li>
+          <li>يقرر إمتى يبعت تنبيه</li>
+          <li>يجاوب أسئلة الأهل من مصادر موثوقة</li>
+        </ul>
+      </div>
+      <div class="sys-card">
+        <div class="ico"><svg class="i lg"><use href="#monitor"/></svg></div>
+        <h4>لوحة تحكم فريق الرعاية (ويب)</h4>
+        <div class="who">يستخدمها: الطبيب، مقدّم الرعاية، المدير</div>
+        <ul>
+          <li>متابعة أكتر من طفل في مكان واحد</li>
+          <li>رسوم بيانية وخط زمني للأحداث</li>
+          <li>إدارة التنبيهات والتقارير والتصدير</li>
+          <li>إدارة الساعات والمستخدمين والصلاحيات</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sys-flow ui" style="direction:ltr">
+      <b>Watch</b> collects <svg class="i sm"><use href="#chev"/></svg>
+      <b>Parent app</b> receives <svg class="i sm"><use href="#chev"/></svg>
+      <b>AI</b> analyses <svg class="i sm"><use href="#chev"/></svg>
+      <b>Alerts</b> to parent <svg class="i sm"><use href="#chev"/></svg>
+      <b>Dashboard</b> for care team
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCENARIO ================= -->
+<section class="sec" id="story">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>سيناريو: عمر تاه في المول</h2>
+      <p>عشان الفكرة توضح، ده يوم حقيقي بيبيّن الأجزاء الأربعة شغالة مع بعض. كل خطوة ليها شاشة في اللوحة تحت.</p>
+    </div>
+    <div class="story">
+      <div class="step">
+        <h4>الساعة تلاحظ</h4>
+        <p>نبض عمر طلع لـ 131 وهو العادي عنده 92، والـ GPS بيقول إنه خرج من منطقة المول الآمنة.</p>
+        <div class="where">شاشة الساعة: الرئيسية</div>
+      </div>
+      <div class="step">
+        <h4>الذكاء الاصطناعي يحلل</h4>
+        <p>بيقارن القراءة بالمعدل الشخصي لعمر، ويصنّفها «توتر عالي»، ومع خروجه من المنطقة يقرر يبعت تنبيه.</p>
+        <div class="where">قسم الذكاء الاصطناعي</div>
+      </div>
+      <div class="step">
+        <h4>الساعة تساعد عمر</h4>
+        <p>بتشغّل الصوت المهدّئ، ولو داس SOS بتشغّل رسالة ماما الصوتية: «اسمي عمر، كلّموا ماما».</p>
+        <div class="where">شاشات الساعة: SOS والرسالة الصوتية</div>
+      </div>
+      <div class="step">
+        <h4>منى (الأم) يوصلها تنبيه</h4>
+        <p>تنبيه طوارئ فيه مكان عمر على الخريطة، تفتح الخريطة وتروح له، وبعدها تكتب ملاحظة: «كان في مكان زحمة».</p>
+        <div class="where">التطبيق: الطوارئ، الخريطة، الملاحظات</div>
+      </div>
+      <div class="step">
+        <h4>د. ليلى تراجع</h4>
+        <p>في لوحة التحكم تشوف الحدث في الخط الزمني لعمر مع ملاحظة الأم، وتغيّر حالة التنبيه لـ «تمت المراجعة».</p>
+        <div class="where">الداشبورد: ملف الطفل والتنبيهات</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WATCH ================= -->
+<section class="sec" id="watch">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>شاشات الساعة الذكية</h2>
+      <p>مصممة للطفل: كلام قليل، ألوان هادية، وتنبيهات بالاهتزاز والإضاءة بدل الأصوات العالية، عشان ما تضايقش حساسيته الحسية. الحلقة حوالين الشاشة لونها بيتغير حسب حالة الطفل.</p>
+    </div>
+    <div class="gallery">
+
+      <div class="shot watch-shot">
+        <div class="watch ui"><div class="strap top"></div><div class="case"><div class="face">
+          <svg class="ringsvg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" stroke="#23305f" stroke-width="5" fill="none"/><circle cx="50" cy="50" r="45" stroke="#23986E" stroke-width="5" fill="none" stroke-dasharray="283" stroke-dashoffset="40" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg>
+          <div class="t">10:30</div>
+          <div class="row" style="gap:4px;color:#F28B85"><svg class="i sm"><use href="#heart"/></svg><span class="big">92</span></div>
+          <div class="lbl">bpm</div>
+          <div class="row" style="gap:10px;margin-top:6px;font-size:10.5px;color:#C9CCE6"><span>SpO₂ 98</span><span>36.7°</span></div>
+          <div class="row" style="gap:6px;margin-top:6px;font-size:9.5px;color:#8E93BF"><svg class="i sm"><use href="#battery"/></svg>64%<svg class="i sm"><use href="#wifi"/></svg></div>
+        </div></div><div class="strap bot"></div></div>
+        <div class="cap"><h5>الشاشة الرئيسية</h5><p>النبض والأكسجين والحرارة، والبطارية والاتصال. الحلقة خضرا يعني الطفل هادي.</p>
+          <div class="reqs"><span>FR-SW-01</span><span>FR-SW-16</span><span>UIR-SW-01</span><span>UIR-SW-05</span></div></div>
+      </div>
+
+      <div class="shot watch-shot">
+        <div class="watch ui"><div class="strap top"></div><div class="case"><div class="face">
+          <svg class="ringsvg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" stroke="#3a1d2b" stroke-width="5" fill="none"/><circle cx="50" cy="50" r="45" stroke="#D9443C" stroke-width="5" fill="none" stroke-dasharray="283" stroke-dashoffset="110" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg>
+          <div style="width:92px;height:92px;border-radius:50%;background:#D9443C;display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:0 0 0 8px rgba(217,68,60,.25)">SOS</div>
+          <div class="lbl" style="margin-top:8px">Keep holding</div>
+        </div></div><div class="strap bot"></div></div>
+        <div class="cap"><h5>زرار الطوارئ SOS</h5><p>الطفل يضغط ضغطة مطوّلة (٣ ثواني) عشان ما يتبعتش بالغلط. الحلقة بتتملي وهو ضاغط.</p>
+          <div class="reqs"><span>FR-SW-05</span><span>US-C02</span><span>UIR-SW-02</span></div></div>
+      </div>
+
+      <div class="shot watch-shot">
+        <div class="watch ui"><div class="strap top"></div><div class="case"><div class="face" style="background:#13301F">
+          <div style="width:52px;height:52px;border-radius:50%;background:#23986E;display:grid;place-items:center"><svg class="i lg"><use href="#check"/></svg></div>
+          <div style="font-size:15px;font-weight:800;margin-top:8px">Mom knows</div>
+          <div class="lbl" style="padding:0 26px">She can see where you are. Stay here.</div>
+        </div></div><div class="strap bot"></div></div>
+        <div class="cap"><h5>تم إرسال الطوارئ</h5><p>رسالة مطمّنة للطفل إن ماما وصلها التنبيه ومعاها مكانه.</p>
+          <div class="reqs"><span>FR-SW-06</span></div></div>
+      </div>
+
+      <div class="shot watch-shot">
+        <div class="watch ui"><div class="strap top"></div><div class="case"><div class="face">
+          <svg class="ringsvg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" stroke="#2a2f55" stroke-width="5" fill="none"/></svg>
+          <div class="row" style="gap:5px;color:#A9AED6;font-size:10px;font-weight:700"><svg class="i sm"><use href="#vol"/></svg>Playing</div>
+          <div style="font-size:14px;font-weight:800;margin:6px 26px 2px;line-height:1.25">"My name is Omar. Please call my mom."</div>
+          <div class="lbl">010 2345 6789</div>
+          <div class="row" style="gap:3px;margin-top:8px">
+            <i style="width:3px;height:10px;background:#8E93BF;border-radius:2px"></i><i style="width:3px;height:18px;background:#fff;border-radius:2px"></i><i style="width:3px;height:13px;background:#fff;border-radius:2px"></i><i style="width:3px;height:22px;background:#fff;border-radius:2px"></i><i style="width:3px;height:9px;background:#8E93BF;border-radius:2px"></i><i style="width:3px;height:15px;background:#fff;border-radius:2px"></i>
+          </div>
+        </div></div><div class="strap bot"></div></div>
+        <div class="cap"><h5>الرسالة الصوتية لو تاه</h5><p>رسالة مسجّلة بصوت الأم بتشتغل لما الطفل يبعد عن أهله، عشان أي حد قريب يقدر يساعد.</p>
+          <div class="reqs"><span>FR-SW-07</span><span>FR-SW-08</span><span>UIR-SW-07</span></div></div>
+      </div>
+
+      <div class="shot watch-shot">
+        <div class="watch ui"><div class="strap top"></div><div class="case"><div class="face">
+          <svg class="ringsvg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" stroke="#2a2f55" stroke-width="5" fill="none"/><circle cx="50" cy="50" r="45" stroke="#7B83F0" stroke-width="5" fill="none" stroke-dasharray="283" stroke-dashoffset="170" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg>
+          <svg class="i lg" style="color:#A9AED6"><use href="#music"/></svg>
+          <div style="font-size:14px;font-weight:800;margin-top:4px">Mom's lullaby</div>
+          <div class="lbl">1:12 / 3:05</div>
+          <div class="row" style="gap:12px;margin-top:8px">
+            <span style="width:28px;height:28px;border-radius:50%;background:#2a2f55;display:grid;place-items:center;font-weight:800">−</span>
+            <span style="width:40px;height:40px;border-radius:50%;background:#fff;color:#1F2445;display:grid;place-items:center"><svg class="i"><use href="#pause"/></svg></span>
+            <span style="width:28px;height:28px;border-radius:50%;background:#2a2f55;display:grid;place-items:center;font-weight:800">+</span>
+          </div>
+        </div></div><div class="strap bot"></div></div>
+        <div class="cap"><h5>الصوت المهدّئ</h5><p>صوت مألوف للطفل الأهل اختاروه من التطبيق، مع تشغيل وإيقاف والتحكم في الصوت.</p>
+          <div class="reqs"><span>FR-SW-14</span><span>FR-SW-15</span><span>US-C03</span><span>UIR-SW-06</span></div></div>
+      </div>
+
+      <div class="shot watch-shot">
+        <div class="watch ui"><div class="strap top"></div><div class="case"><div class="face" style="background:#1B2140">
+          <div style="width:54px;height:54px;border-radius:50%;background:#2C3570;display:grid;place-items:center;box-shadow:0 0 0 7px rgba(123,131,240,.18),0 0 0 14px rgba(123,131,240,.08)"><svg class="i lg" style="color:#B9BEF7"><use href="#pill"/></svg></div>
+          <div style="font-size:14px;font-weight:800;margin-top:10px">Medicine time</div>
+          <div class="lbl">Ask Mom for your<br>Ritalin 10 mg</div>
+        </div></div><div class="strap bot"></div></div>
+        <div class="cap"><h5>تذكير الدواء</h5><p>تذكير بإضاءة ناعمة واهتزاز خفيف. ولي الأمر هو اللي بيأكد إعطاء الدواء من التطبيق.</p>
+          <div class="reqs"><span>FR-SW-12</span><span>FR-SW-13</span><span>UIR-SW-03</span><span>US-C01</span></div></div>
+      </div>
+
+      <div class="shot watch-shot">
+        <div class="watch ui"><div class="strap top"></div><div class="case"><div class="face">
+          <svg class="ringsvg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" stroke="#2a2f55" stroke-width="5" fill="none"/></svg>
+          <div class="row" style="gap:6px;color:#C9CCE6"><svg class="i"><use href="#sync"/></svg></div>
+          <div style="font-size:14px;font-weight:800;margin-top:6px">Saved on watch</div>
+          <div class="lbl" style="padding:0 30px">No connection. 14 readings will sync when it's back.</div>
+          <div class="row" style="gap:6px;margin-top:8px;font-size:10px;color:#8E93BF"><svg class="i sm"><use href="#battery"/></svg>41%</div>
+        </div></div><div class="strap bot"></div></div>
+        <div class="cap"><h5>بدون إنترنت</h5><p>الساعة بتحفظ القراءات والأحداث وتزامنها أول ما الاتصال يرجع، فما يضيعش أي حدث.</p>
+          <div class="reqs"><span>FR-SW-17</span><span>NFR-REL-02</span><span>NFR-REL-03</span></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARENT APP ================= -->
+<section class="sec" id="parent">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>تطبيق ولي الأمر</h2>
+      <p>منى أم عمر (٨ سنين). التطبيق بيرد على أهم سؤال عندها: «عمر كويس دلوقتي؟». الإجابة بتظهر أول ما تفتح التطبيق، وكل حاجة تانية على بعد ضغطة واحدة من الشريط اللي تحت.</p>
+    </div>
+
+    <!-- ---------- start ---------- -->
+    <div class="group">
+      <h3>البداية: الدخول وملف الطفل</h3>
+      <p>إنشاء حساب، تسجيل الدخول، وإضافة بيانات الطفل وأرقام الطوارئ وربط الساعة.</p>
+      <div class="gallery">
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr" style="background:var(--ink);color:#fff">
+            <div class="sb"><span>9:41</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body" style="justify-content:center;align-items:center;text-align:center;gap:18px">
+              <div style="position:relative;width:170px;height:170px;display:grid;place-items:center">
+                <div style="position:absolute;inset:0;border-radius:50%;border:10px solid var(--calm)"></div>
+                <div style="position:absolute;inset:22px;border-radius:50%;border:2px dashed #454B78"></div>
+                <div style="width:86px;height:86px;border-radius:50%;background:#2C3360;display:grid;place-items:center;font:800 30px var(--ui)">O</div>
+              </div>
+              <h2 style="font-size:23px;line-height:1.25;padding:0 10px">Know how your child is doing, even when you're apart</h2>
+              <p style="color:#C9CCE6;font-size:13px;padding:0 14px">The watch shares heart rate, location and alerts with you. AI tells you when something is unusual for your child.</p>
+              <div class="row" style="gap:5px"><i style="width:18px;height:6px;border-radius:9px;background:#fff"></i><i style="width:6px;height:6px;border-radius:9px;background:#454B78"></i><i style="width:6px;height:6px;border-radius:9px;background:#454B78"></i></div>
+            </div>
+            <div style="padding:0 18px 24px;display:flex;flex-direction:column;gap:8px">
+              <span class="btn block" style="background:#fff;color:var(--ink)">Create account</span>
+              <span class="btn block" style="background:transparent;border:1px solid #454B78">I already have an account</span>
+            </div>
+          </div></div>
+          <div class="cap"><h5>شاشة الترحيب</h5><p>بتشرح الفكرة في جملة واحدة لولي الأمر أول مرة يفتح التطبيق.</p>
+            <div class="reqs"><span>UIR-MOB-01</span><span>NFR-USA-01</span></div></div>
+        </div>
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>9:41</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body" style="gap:14px;padding-top:24px">
+              <div class="ring lg"><div class="av">AC</div></div>
+              <div><h2 style="font-size:22px">Sign in</h2><p class="muted">Welcome back. Use the email you registered with.</p></div>
+              <div class="field"><span class="label">Email</span><div class="in"><svg class="i sm"><use href="#mail"/></svg>mona.hassan@gmail.com</div></div>
+              <div class="field"><span class="label">Password</span><div class="in err"><svg class="i sm"><use href="#lock"/></svg><span class="grow">••••••••</span><svg class="i sm"><use href="#eye"/></svg></div>
+                <span class="msg">Wrong password. Try again or reset it.</span></div>
+              <div class="row between small"><span class="row" style="gap:6px"><span class="toggle on"></span>Keep me signed in</span><b style="color:var(--peri)">Reset password</b></div>
+              <span class="btn block">Sign in</span>
+              <p class="muted" style="text-align:center">New here? <b style="color:var(--peri)">Create an account</b></p>
+            </div>
+          </div></div>
+          <div class="cap"><h5>تسجيل الدخول</h5><p>دخول آمن برسالة خطأ واضحة بتقول المشكلة وإزاي تتحل.</p>
+            <div class="reqs"><span>US-P01</span><span>FR-MOB-01</span><span>UIR-MOB-02</span><span>UIR-MOB-03</span></div></div>
+        </div>
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>9:41</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body">
+              <div class="apphead"><span class="iconbtn"><svg class="i sm"><use href="#back"/></svg></span><h2>Omar's profile</h2><span class="iconbtn"><svg class="i sm"><use href="#edit"/></svg></span></div>
+              <div class="row" style="gap:12px"><div class="ring lg"><div class="av">OH</div></div><div><h3 style="font-size:16px">Omar Hassan</h3><p class="muted">8 years · Autism, level 1</p><p class="small" style="color:var(--peri);font-weight:700">Watch AC-1027 linked</p></div></div>
+              <div class="card tight col" style="gap:6px"><span class="label">Sensory sensitivities</span>
+                <div class="chips"><span class="chip">Loud sounds</span><span class="chip">Bright lights</span><span class="chip">Crowds</span><span class="chip">Tags in clothes</span></div></div>
+              <div class="card tight col" style="gap:6px"><span class="label">Food preferences and restrictions</span>
+                <div class="chips"><span class="chip">Gluten-free</span><span class="chip">Soft textures</span><span class="chip">No spicy food</span></div></div>
+              <div class="card tight"><span class="label">Emergency contacts</span>
+                <div class="list">
+                  <div class="li"><span class="ic"><svg class="i sm"><use href="#call"/></svg></span><div class="grow"><h4>Mona Hassan (mother)</h4><p>010 2345 6789</p></div></div>
+                  <div class="li"><span class="ic"><svg class="i sm"><use href="#call"/></svg></span><div class="grow"><h4>Karim Hassan (father)</h4><p>011 8765 4321</p></div></div>
+                </div></div>
+              <span class="btn soft block"><svg class="i sm"><use href="#plus"/></svg>Add emergency contact</span>
+            </div>
+          </div></div>
+          <div class="cap"><h5>ملف الطفل</h5><p>بيانات الطفل وحساسياته الحسية وتفضيلاته في الأكل (الشات بوت بيستخدمها) وأرقام الطوارئ والساعة المربوطة.</p>
+            <div class="reqs"><span>US-P02</span><span>FR-MOB-02</span><span>FR-MOB-03</span><span>UIR-MOB-04</span><span>UIR-MOB-05</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- monitoring ---------- -->
+    <div class="group">
+      <h3>المتابعة اليومية: الحالة والمكان والقياسات</h3>
+      <p>الصفحة الرئيسية بتجاوب «عمر كويس؟» في ثانية، والخريطة والقياسات بالتفصيل لو حبت تتأكد.</p>
+      <div class="gallery">
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>10:30</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body">
+              <div class="apphead"><div class="grow"><p class="muted small">Tuesday, 4 November</p><h2>Hi, Mona</h2></div><span class="iconbtn"><svg class="i sm"><use href="#bell"/></svg><span class="dot"></span></span></div>
+              <div class="seg"><div class="on">Omar</div><div>Salma</div></div>
+              <div class="card" style="display:flex;flex-direction:column;gap:10px">
+                <div class="row"><div class="ring lg"><div class="av">OH</div></div><div class="grow"><h3 style="font-size:17px">Omar is calm</h3><p class="muted small">Within his usual range · 1 min ago</p></div></div>
+                <div class="vitals">
+                  <div class="vital"><b>92</b><span>bpm</span></div>
+                  <div class="vital"><b>98%</b><span>SpO₂</span></div>
+                  <div class="vital"><b>36.7°</b><span>Temp</span></div>
+                </div>
+              </div>
+              <div class="card tight row"><span class="ic calm" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><svg class="i sm"><use href="#pin"/></svg></span><div class="grow"><h4>Al Noor School</h4><p class="muted small">Inside safe zone since 8:05 AM</p></div><svg class="i sm"><use href="#chev"/></svg></div>
+              <div class="card tight row"><span class="ic" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><svg class="i sm"><use href="#pill"/></svg></span><div class="grow"><h4>Ritalin 10 mg at 1:00 PM</h4><p class="muted small">Next medicine · in 2 h 30 min</p></div><svg class="i sm"><use href="#chev"/></svg></div>
+              <div class="card tight row"><span class="ic gray" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><svg class="i sm"><use href="#watch"/></svg></span><div class="grow"><h4>Watch connected · 64%</h4><p class="muted small">Last sync 2 min ago</p></div></div>
+            </div>
+            <div class="tabbar"><div class="on"><svg class="i"><use href="#home"/></svg>Home</div><div><svg class="i"><use href="#map"/></svg>Map</div><div><svg class="i"><use href="#bell"/></svg>Alerts</div><div><svg class="i"><use href="#pill"/></svg>Care</div><div><svg class="i"><use href="#chat"/></svg>Ask AI</div></div>
+          </div></div>
+          <div class="cap"><h5>الرئيسية</h5><p>حالة الطفل بلون الحلقة، القياسات، مكانه، الدواء الجاي، وحالة الساعة. لو عندها أكتر من طفل تبدّل من فوق.</p>
+            <div class="reqs"><span>US-P05</span><span>FR-MOB-06</span><span>FR-MOB-07</span><span>UIR-MOB-08</span><span>UIR-MOB-09</span></div></div>
+        </div>
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>10:30</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="map" style="flex:1;border-radius:0">
+              <svg class="streets" viewBox="0 0 300 420" preserveAspectRatio="none"><path d="M0 120 H300 M0 280 H300 M90 0 V420 M220 0 V420 M0 30 L300 200" stroke="#fff" stroke-width="14" fill="none"/><path d="M150 0 V420 M0 360 H300" stroke="#fff" stroke-width="6" fill="none"/><rect x="236" y="300" width="64" height="120" fill="#D4E8DA"/><rect x="0" y="0" width="70" height="100" fill="#DCE6FB"/></svg>
+              <div class="apphead" style="position:absolute;top:8px;left:14px;right:14px"><span class="iconbtn"><svg class="i sm"><use href="#back"/></svg></span><h2 style="font-size:16px">Live location</h2><span class="iconbtn"><svg class="i sm"><use href="#zone"/></svg></span></div>
+              <div class="zone" style="left:160px;top:210px;width:150px;height:150px"></div>
+              <div class="zone-label" style="left:160px;top:290px">Al Noor School</div>
+              <div class="pin" style="left:170px;top:200px"><div class="ring sm"><div class="av">OH</div></div></div>
+              <div class="pin" style="left:70px;top:340px;width:14px;height:14px;border-radius:50%;background:var(--peri);border:3px solid #fff;box-shadow:0 0 0 6px rgba(91,99,230,.2)"></div>
+            </div>
+            <div class="sheet">
+              <div class="row"><div class="grow"><h4 style="font-size:15px">Al Noor School</h4><p class="muted small">El Tahrir St · updated 30 s ago · accuracy 8 m</p></div><span class="pill calm">Inside zone</span></div>
+              <div class="row" style="gap:8px"><span class="btn ghost sm grow"><svg class="i sm"><use href="#clock"/></svg>History</span><span class="btn ghost sm grow"><svg class="i sm"><use href="#zone"/></svg>Safe zones</span></div>
+            </div>
+            <div class="tabbar"><div><svg class="i"><use href="#home"/></svg>Home</div><div class="on"><svg class="i"><use href="#map"/></svg>Map</div><div><svg class="i"><use href="#bell"/></svg>Alerts</div><div><svg class="i"><use href="#pill"/></svg>Care</div><div><svg class="i"><use href="#chat"/></svg>Ask AI</div></div>
+          </div></div>
+          <div class="cap"><h5>المكان المباشر</h5><p>مكان الطفل على الخريطة مع المنطقة الآمنة، والنقطة الزرقا مكان ولي الأمر.</p>
+            <div class="reqs"><span>US-P03</span><span>FR-SW-03</span><span>FR-MOB-04</span><span>UIR-MOB-06</span></div></div>
+        </div>
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>10:30</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body">
+              <div class="apphead"><span class="iconbtn"><svg class="i sm"><use href="#back"/></svg></span><h2>Location history</h2><span class="iconbtn"><svg class="i sm"><use href="#cal"/></svg></span></div>
+              <div class="chips"><span class="chip on">Today</span><span class="chip">Yesterday</span><span class="chip">Mon 2 Nov</span></div>
+              <div class="map" style="height:150px">
+                <svg class="streets" viewBox="0 0 270 150" preserveAspectRatio="none"><path d="M0 50 H270 M0 110 H270 M80 0 V150 M190 0 V150" stroke="#fff" stroke-width="9" fill="none"/><path d="M30 125 C70 120 80 70 120 62 S190 40 225 35" stroke="var(--peri)" stroke-width="3.5" fill="none" stroke-dasharray="1 0"/><circle cx="30" cy="125" r="6" fill="#fff" stroke="var(--peri)" stroke-width="3"/><circle cx="225" cy="35" r="7" fill="var(--calm)" stroke="#fff" stroke-width="3"/></svg>
+              </div>
+              <div class="tl" style="margin-top:4px">
+                <div class="ev"><time>8:05</time><span class="d calm"></span><div><h4>Al Noor School</h4><p>Arrived · inside safe zone · now</p></div></div>
+                <div class="ev"><time>7:40</time><span class="d"></span><div><h4>On the way</h4><p>School bus route · 25 min · 4.2 km</p></div></div>
+                <div class="ev"><time>7:00</time><span class="d calm"></span><div><h4>Home</h4><p>Left the home zone at 7:40</p></div></div>
+                <div class="ev"><time>12:00a</time><span class="d calm"></span><div><h4>Home</h4><p>Overnight</p></div></div>
+              </div>
+            </div>
+            <div class="tabbar"><div><svg class="i"><use href="#home"/></svg>Home</div><div class="on"><svg class="i"><use href="#map"/></svg>Map</div><div><svg class="i"><use href="#bell"/></svg>Alerts</div><div><svg class="i"><use href="#pill"/></svg>Care</div><div><svg class="i"><use href="#chat"/></svg>Ask AI</div></div>
+          </div></div>
+          <div class="cap"><h5>سجل الأماكن</h5><p>مسار الطفل خلال اليوم وأماكن وجوده بالترتيب، مع إمكانية اختيار يوم سابق.</p>
+            <div class="reqs"><span>US-P04</span><span>FR-MOB-05</span><span>UIR-MOB-07</span></div></div>
+        </div>
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>10:30</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body">
+              <div class="apphead"><span class="iconbtn"><svg class="i sm"><use href="#back"/></svg></span><h2>Heart rate</h2></div>
+              <div class="seg"><div class="on">Heart rate</div><div>SpO₂</div><div>Temp</div></div>
+              <div class="card col" style="gap:6px">
+                <div class="row between"><div><b style="font-size:26px">92</b> <span class="muted">bpm now</span></div><span class="pill calm">Calm</span></div>
+                <svg viewBox="0 0 250 120" style="width:100%;height:120px">
+                  <rect x="0" y="40" width="250" height="34" fill="var(--calm-soft)"/>
+                  <text x="248" y="37" font-size="8" fill="#23986E" text-anchor="end" font-family="Figtree" font-weight="700">Omar's usual range</text>
+                  <polyline points="0,62 20,58 40,64 60,60 80,55 100,57 120,50 135,22 145,30 160,52 180,56 200,60 220,57 250,58" fill="none" stroke="var(--peri)" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="135" cy="22" r="4" fill="var(--high)"/>
+                  <text x="0" y="116" font-size="8" fill="#6B7090" font-family="Figtree">6 AM</text><text x="120" y="116" font-size="8" fill="#6B7090" font-family="Figtree">8 AM</text><text x="250" y="116" font-size="8" fill="#6B7090" font-family="Figtree" text-anchor="end">now</text>
+                </svg>
+                <p class="small muted">Usual range for Omar: 78–102 bpm, learned from 21 days of readings.</p>
+              </div>
+              <div class="card tight row"><span class="ic high" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><svg class="i sm"><use href="#heart"/></svg></span><div class="grow"><h4>131 bpm at 8:12 AM</h4><p class="muted small">Above usual range for 6 min · in the school yard</p></div></div>
+              <div class="g3" style="grid-template-columns:1fr 1fr;gap:8px">
+                <div class="card tight"><span class="label">Today's average</span><b style="display:block;font-size:18px">89 bpm</b></div>
+                <div class="card tight"><span class="label">Resting</span><b style="display:block;font-size:18px">74 bpm</b></div>
+              </div>
+            </div>
+          </div></div>
+          <div class="cap"><h5>تفاصيل القياسات</h5><p>رسم بياني لكل قياس، والمنطقة الخضرا هي المعدل الطبيعي لعمر نفسه مش لأي طفل.</p>
+            <div class="reqs"><span>US-P05</span><span>FR-MOB-06</span><span>UIR-MOB-08</span><span>NFR-ACC-02</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- safety ---------- -->
+    <div class="group">
+      <h3>الأمان والتنبيهات</h3>
+      <p>المناطق الآمنة، تنبيه الطوارئ، كل التنبيهات، وإضافة ملاحظة على أي حدث عشان الذكاء الاصطناعي يتعلم منها.</p>
+      <div class="gallery">
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>10:30</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="map" style="height:200px;border-radius:0;flex:none">
+              <svg class="streets" viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M0 60 H300 M0 150 H300 M100 0 V200 M210 0 V200" stroke="#fff" stroke-width="12" fill="none"/></svg>
+              <div class="apphead" style="position:absolute;top:8px;left:14px;right:14px"><span class="iconbtn"><svg class="i sm"><use href="#back"/></svg></span><h2 style="font-size:16px">Edit safe zone</h2></div>
+              <div class="zone" style="left:150px;top:118px;width:130px;height:130px;border-style:solid;border-color:var(--peri);background:rgba(91,99,230,.12)"></div>
+              <div class="pin" style="left:150px;top:118px"><svg class="i lg" style="color:var(--peri);fill:#fff"><use href="#pin"/></svg></div>
+            </div>
+            <div class="body">
+              <div class="field"><span class="label">Zone name</span><div class="in">Al Noor School</div></div>
+              <div class="field"><span class="label">Radius · 150 m</span>
+                <div style="position:relative;height:20px"><div class="bar" style="position:absolute;top:7px;left:0;right:0"><i style="width:38%;background:var(--peri)"></i></div><span style="position:absolute;left:36%;top:0;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--peri)"></span></div></div>
+              <div class="row between"><span>Alert me when Omar leaves</span><span class="toggle on"></span></div>
+              <div class="row between"><span>Active on school days, 7 AM–3 PM</span><span class="toggle on"></span></div>
+              <div class="row" style="gap:8px;margin-top:auto"><span class="btn ghost" style="color:var(--high)"><svg class="i sm"><use href="#trash"/></svg>Delete</span><span class="btn grow">Save zone</span></div>
+            </div>
+          </div></div>
+          <div class="cap"><h5>المناطق الآمنة</h5><p>إضافة وتعديل وحذف منطقة (البيت، المدرسة، بيت الجدة) وتحديد مساحتها وأوقاتها.</p>
+            <div class="reqs"><span>US-P06</span><span>FR-MOB-08</span><span>FR-MOB-09</span><span>FR-MOB-10</span><span>UIR-MOB-10</span></div></div>
+        </div>
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr" style="background:var(--high);color:#fff">
+            <div class="sb"><span>10:42</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body" style="gap:12px">
+              <div class="row" style="gap:8px;font-weight:700;font-size:12px;opacity:.9"><svg class="i sm"><use href="#sos"/></svg>EMERGENCY · 10:42 AM</div>
+              <h2 style="font-size:26px;line-height:1.15">Omar pressed SOS</h2>
+              <p style="opacity:.92">He is outside the City Mall safe zone. Heart rate 131 bpm, high for him.</p>
+              <div class="map" style="height:170px">
+                <svg class="streets" viewBox="0 0 270 170" preserveAspectRatio="none"><path d="M0 70 H270 M0 140 H270 M70 0 V170 M190 0 V170" stroke="#fff" stroke-width="10" fill="none"/></svg>
+                <div class="zone out" style="left:90px;top:80px;width:120px;height:120px"></div>
+                <div class="zone-label" style="left:90px;top:128px">City Mall</div>
+                <div class="pin" style="left:190px;top:56px"><div class="ring sm high"><div class="av">OH</div></div></div>
+              </div>
+              <div class="row small" style="gap:6px;opacity:.95"><svg class="i sm"><use href="#pin"/></svg>Near gate 2, 230 m from the zone · 20 s ago</div>
+              <div class="row small" style="gap:6px;opacity:.95"><svg class="i sm"><use href="#vol"/></svg>Watch is playing your voice message</div>
+            </div>
+            <div style="padding:0 16px 22px;display:flex;flex-direction:column;gap:8px">
+              <span class="btn white block"><svg class="i sm"><use href="#map"/></svg>Open live map</span>
+              <div class="row" style="gap:8px"><span class="btn grow" style="background:rgba(255,255,255,.18)"><svg class="i sm"><use href="#call"/></svg>Call Karim</span><span class="btn grow" style="background:rgba(255,255,255,.18)"><svg class="i sm"><use href="#check"/></svg>Mark safe</span></div>
+            </div>
+          </div></div>
+          <div class="cap"><h5>تنبيه طوارئ</h5><p>شاشة كاملة بالأحمر لما الطفل يدوس SOS أو يقع أو يخرج من منطقة آمنة، ومعاها مكانه وحالته.</p>
+            <div class="reqs"><span>US-P07</span><span>FR-SW-06</span><span>FR-MOB-11</span><span>FR-MOB-12</span></div></div>
+        </div>
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>10:50</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body">
+              <div class="apphead"><h2>Alerts</h2><span class="iconbtn"><svg class="i sm"><use href="#filter"/></svg></span></div>
+              <div class="chips"><span class="chip on">All</span><span class="chip">Emergency</span><span class="chip">AI</span><span class="chip">Medicine</span><span class="chip">Watch</span></div>
+              <span class="label">Today</span>
+              <div class="card tight list">
+                <div class="li"><span class="ic high"><svg class="i sm"><use href="#sos"/></svg></span><div class="grow"><h4>SOS pressed</h4><p>10:42 AM · near City Mall gate 2</p></div><span class="pill high">New</span></div>
+                <div class="li"><span class="ic high"><svg class="i sm"><use href="#zone"/></svg></span><div class="grow"><h4>Left City Mall zone</h4><p>10:38 AM · 230 m outside</p></div></div>
+                <div class="li"><span class="ic mild"><svg class="i sm"><use href="#spark"/></svg></span><div class="grow"><h4>AI: high stress</h4><p>10:36 AM · 131 bpm, usual 78–102</p></div></div>
+                <div class="li"><span class="ic"><svg class="i sm"><use href="#pill"/></svg></span><div class="grow"><h4>Ritalin given</h4><p>8:00 AM · confirmed by you</p></div></div>
+              </div>
+              <span class="label">Yesterday</span>
+              <div class="card tight list">
+                <div class="li"><span class="ic mild"><svg class="i sm"><use href="#fall"/></svg></span><div class="grow"><h4>Possible fall</h4><p>4:12 PM · at home · you noted "playing"</p></div></div>
+                <div class="li"><span class="ic gray"><svg class="i sm"><use href="#battery"/></svg></span><div class="grow"><h4>Watch battery 15%</h4><p>9:05 PM · charged at 9:30 PM</p></div></div>
+              </div>
+            </div>
+            <div class="tabbar"><div><svg class="i"><use href="#home"/></svg>Home</div><div><svg class="i"><use href="#map"/></svg>Map</div><div class="on"><svg class="i"><use href="#bell"/></svg>Alerts</div><div><svg class="i"><use href="#pill"/></svg>Care</div><div><svg class="i"><use href="#chat"/></svg>Ask AI</div></div>
+          </div></div>
+          <div class="cap"><h5>سجل التنبيهات</h5><p>كل التنبيهات بالوقت والتفاصيل، مقسّمة حسب النوع: طوارئ، ذكاء اصطناعي، دواء، ساعة.</p>
+            <div class="reqs"><span>US-P10</span><span>UIR-MOB-11</span><span>UIR-MOB-12</span><span>UIR-MOB-13</span></div></div>
+        </div>
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>11:20</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body">
+              <div class="apphead"><span class="iconbtn"><svg class="i sm"><use href="#back"/></svg></span><h2>High stress</h2><span class="pill mild">AI alert</span></div>
+              <div class="card col" style="gap:6px">
+                <p class="small muted">Today, 10:36 AM · lasted 9 min</p>
+                <svg viewBox="0 0 250 80" style="width:100%;height:80px"><rect x="0" y="30" width="250" height="26" fill="var(--calm-soft)"/><polyline points="0,46 30,44 60,47 90,40 110,14 130,10 150,16 170,38 200,44 250,45" fill="none" stroke="var(--high)" stroke-width="2.4"/></svg>
+                <p>Heart rate rose to <b>131 bpm</b>, well above Omar's usual 78–102. Skin temperature stayed normal.</p>
+              </div>
+              <div class="disclaimer"><svg class="i sm"><use href="#info"/></svg><span>This is decision support from the watch data, not a diagnosis.</span></div>
+              <span class="label">What was happening? Your answer helps the AI learn Omar's patterns.</span>
+              <div class="chips"><span class="chip on">Crowded or loud place</span><span class="chip">Change in routine</span><span class="chip">Playing or running</span><span class="chip">Not sure</span></div>
+              <div class="field"><div class="in area">He got lost near gate 2. Calmed down once he saw me.</div></div>
+              <span class="btn block">Save note</span>
+            </div>
+          </div></div>
+          <div class="cap"><h5>تفاصيل التنبيه وملاحظة الأهل</h5><p>ولي الأمر يشوف إيه اللي حصل ويكتب السبب. الملاحظة بتوصل للدكتور وبتساعد الذكاء الاصطناعي يتحسن.</p>
+            <div class="reqs"><span>US-P12</span><span>FR-MOB-19</span><span>UIR-MOB-19</span><span>FR-AI-10</span><span>NFR-SAF-03</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- care ---------- -->
+    <div class="group">
+      <h3>الرعاية: الأدوية وتحليلات الذكاء الاصطناعي</h3>
+      <p>جدول الأدوية وتأكيد إعطائها، وتاريخ حالات التوتر عشان الأهل يفهموا إيه اللي بيضايق الطفل وإمتى.</p>
+      <div class="gallery">
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>1:02</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body">
+              <div class="apphead"><h2>Medicines</h2><span class="iconbtn"><svg class="i sm"><use href="#plus"/></svg></span></div>
+              <div class="card col" style="gap:4px"><div class="row between"><span class="label">This week</span><b style="color:var(--calm)">12 of 13 given</b></div><div class="bar"><i style="width:92%"></i></div></div>
+              <span class="label">Today</span>
+              <div class="card tight list">
+                <div class="li"><span class="ic calm"><svg class="i sm"><use href="#check"/></svg></span><div class="grow"><h4>Ritalin 10 mg</h4><p>8:00 AM · given by you at 8:04</p></div></div>
+                <div class="li" style="background:var(--peri-soft);margin:0 -10px;padding:10px;border-radius:10px"><span class="ic" style="background:#fff"><svg class="i sm"><use href="#pill"/></svg></span><div class="grow"><h4>Ritalin 10 mg</h4><p>1:00 PM · due now · reminder sent to watch</p></div><span class="btn sm">Mark as given</span></div>
+                <div class="li"><span class="ic gray"><svg class="i sm"><use href="#clock"/></svg></span><div class="grow"><h4>Melatonin 3 mg</h4><p>8:30 PM · upcoming</p></div></div>
+              </div>
+              <span class="label">All medicines</span>
+              <div class="card tight list">
+                <div class="li"><div class="grow"><h4>Ritalin 10 mg</h4><p>Twice daily · 8 AM, 1 PM · school days</p></div><svg class="i sm"><use href="#edit"/></svg></div>
+                <div class="li"><div class="grow"><h4>Melatonin 3 mg</h4><p>Every night · 8:30 PM</p></div><svg class="i sm"><use href="#edit"/></svg></div>
+              </div>
+            </div>
+            <div class="tabbar"><div><svg class="i"><use href="#home"/></svg>Home</div><div><svg class="i"><use href="#map"/></svg>Map</div><div><svg class="i"><use href="#bell"/></svg>Alerts</div><div class="on"><svg class="i"><use href="#pill"/></svg>Care</div><div><svg class="i"><use href="#chat"/></svg>Ask AI</div></div>
+          </div></div>
+          <div class="cap"><h5>جدول الأدوية</h5><p>أدوية النهارده بالترتيب وزرار «تم إعطاء الدواء»، ونسبة الالتزام في الأسبوع.</p>
+            <div class="reqs"><span>US-P08</span><span>US-P09</span><span>FR-MOB-15</span><span>FR-MOB-16</span><span>UIR-MOB-14</span></div></div>
+        </div>
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>1:02</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body">
+              <div class="apphead"><span class="iconbtn"><svg class="i sm"><use href="#back"/></svg></span><h2>Add medicine</h2></div>
+              <div class="field"><span class="label">Medicine name</span><div class="in">Melatonin</div></div>
+              <div class="field"><span class="label">Dose</span><div class="in">3 mg · 1 tablet</div></div>
+              <div class="field"><span class="label">Times</span><div class="chips"><span class="chip on">8:30 PM</span><span class="chip"><svg class="i sm"><use href="#plus"/></svg>Add time</span></div></div>
+              <div class="field"><span class="label">Days</span><div class="chips"><span class="chip on">Sa</span><span class="chip on">Su</span><span class="chip on">Mo</span><span class="chip on">Tu</span><span class="chip on">We</span><span class="chip on">Th</span><span class="chip on">Fr</span></div></div>
+              <div class="row between"><span>Remind on Omar's watch</span><span class="toggle on"></span></div>
+              <div class="row between"><span>Remind me on my phone</span><span class="toggle on"></span></div>
+              <div class="field"><span class="label">Notes for caregivers</span><div class="in area">Give with warm milk, 30 min before bed.</div></div>
+              <span class="btn block" style="margin-top:auto">Save medicine</span>
+            </div>
+          </div></div>
+          <div class="cap"><h5>إضافة وتعديل دواء</h5><p>اسم الدواء والجرعة والمواعيد والأيام، وهل التذكير يظهر على الساعة ولا لأ.</p>
+            <div class="reqs"><span>FR-MOB-13</span><span>FR-MOB-14</span><span>UIR-MOB-15</span><span>UIR-MOB-16</span></div></div>
+        </div>
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>9:00</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body">
+              <div class="apphead"><span class="iconbtn"><svg class="i sm"><use href="#back"/></svg></span><h2>Stress history</h2></div>
+              <div class="seg"><div>Day</div><div class="on">Week</div><div>Month</div></div>
+              <div class="card col" style="gap:8px">
+                <div class="legend"><span><i style="background:var(--calm)"></i>Calm</span><span><i style="background:var(--mild)"></i>Initial stress</span><span><i style="background:var(--high)"></i>High stress</span></div>
+                <svg viewBox="0 0 250 110" style="width:100%;height:110px" font-family="Figtree" font-size="8" fill="#6B7090">
+                  <g><rect x="8" y="10" width="22" height="70" rx="3" fill="var(--calm)"/><rect x="8" y="80" width="22" height="8" fill="var(--mild)"/></g>
+                  <g><rect x="43" y="10" width="22" height="58" rx="3" fill="var(--calm)"/><rect x="43" y="68" width="22" height="14" fill="var(--mild)"/><rect x="43" y="82" width="22" height="6" fill="var(--high)"/></g>
+                  <g><rect x="78" y="10" width="22" height="66" rx="3" fill="var(--calm)"/><rect x="78" y="76" width="22" height="12" fill="var(--mild)"/></g>
+                  <g><rect x="113" y="10" width="22" height="52" rx="3" fill="var(--calm)"/><rect x="113" y="62" width="22" height="16" fill="var(--mild)"/><rect x="113" y="78" width="22" height="10" fill="var(--high)"/></g>
+                  <g><rect x="148" y="10" width="22" height="70" rx="3" fill="var(--calm)"/><rect x="148" y="80" width="22" height="8" fill="var(--mild)"/></g>
+                  <g><rect x="183" y="10" width="22" height="76" rx="3" fill="var(--calm)"/><rect x="183" y="86" width="22" height="2" fill="var(--mild)"/></g>
+                  <g><rect x="218" y="10" width="22" height="48" rx="3" fill="var(--calm)"/><rect x="218" y="58" width="22" height="18" fill="var(--mild)"/><rect x="218" y="76" width="22" height="12" fill="var(--high)"/></g>
+                  <text x="12" y="102">Wed</text><text x="47" y="102">Thu</text><text x="82" y="102">Fri</text><text x="117" y="102">Sat</text><text x="152" y="102">Sun</text><text x="186" y="102">Mon</text><text x="222" y="102">Tue</text>
+                </svg>
+              </div>
+              <div class="card tight"><div class="row" style="gap:8px;margin-bottom:4px"><svg class="i sm" style="color:var(--peri)"><use href="#spark"/></svg><h4>What the AI noticed</h4></div>
+                <ul style="margin:0;padding-left:16px;font-size:12px;color:var(--ink-2)"><li>Stress rises on days with outings to busy places (Sat, Tue).</li><li>Mornings at school are mostly calm.</li><li>3 unusual readings this week, all with your notes.</li></ul></div>
+              <div class="card tight row"><span class="ic calm" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><svg class="i sm"><use href="#chart"/></svg></span><div class="grow"><h4>Omar's baseline is ready</h4><p class="muted small">Learned from 21 days · updates every week</p></div></div>
+            </div>
+          </div></div>
+          <div class="cap"><h5>تاريخ التوتر وتحليل الذكاء الاصطناعي</h5><p>توزيع الحالات (هادئ، توتر بسيط، توتر عالي) على الأيام، والأنماط اللي الذكاء الاصطناعي لاحظها، وحالة المعدل الشخصي.</p>
+            <div class="reqs"><span>US-P11</span><span>FR-MOB-17</span><span>FR-MOB-18</span><span>FR-AI-09</span><span>UIR-MOB-17</span><span>UIR-MOB-18</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- library & settings ---------- -->
+    <div class="group">
+      <h3>المكتبة والإعدادات والساعة</h3>
+      <p>مكتبة توعية عن التوحد، التحكم في التنبيهات، وإدارة الساعة والأصوات المهدّئة والرسالة الصوتية.</p>
+      <div class="gallery">
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>9:00</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body">
+              <div class="apphead"><h2>Library</h2><span class="iconbtn"><svg class="i sm"><use href="#search"/></svg></span></div>
+              <div class="chips"><span class="chip on">All</span><span class="chip">Communication</span><span class="chip">Sensory</span><span class="chip">Behavior</span><span class="chip">Daily care</span></div>
+              <div class="card" style="padding:0;overflow:hidden">
+                <div style="height:64px;background:var(--peri-soft);display:grid;place-items:center;color:var(--peri)"><svg class="i lg" style="width:32px;height:32px"><use href="#book"/></svg></div>
+                <div style="padding:10px 12px"><span class="pill peri">Sensory support</span><h4 style="margin-top:6px;font-size:14px">Building a calm-down corner at home</h4><p class="muted small">Article · 6 min read · Autism Speaks</p></div>
+              </div>
+              <div class="card tight list">
+                <div class="li"><span class="ic"><svg class="i sm"><use href="#chat"/></svg></span><div class="grow"><h4>Using visual schedules</h4><p>Communication · 4 min</p></div></div>
+                <div class="li"><span class="ic calm"><svg class="i sm"><use href="#heart"/></svg></span><div class="grow"><h4>Understanding meltdowns</h4><p>Behavior · 8 min</p></div></div>
+                <div class="li"><span class="ic mild"><svg class="i sm"><use href="#book"/></svg></span><div class="grow"><h4>The Reason I Jump</h4><p>Book · Naoki Higashida</p></div></div>
+                              </div>
+            </div>
+            <div class="tabbar"><div><svg class="i"><use href="#home"/></svg>Home</div><div><svg class="i"><use href="#map"/></svg>Map</div><div><svg class="i"><use href="#bell"/></svg>Alerts</div><div class="on"><svg class="i"><use href="#pill"/></svg>Care</div><div><svg class="i"><use href="#chat"/></svg>Ask AI</div></div>
+          </div></div>
+          <div class="cap"><h5>المكتبة التوعوية</h5><p>كتب ومقالات موثوقة مقسّمة: التواصل، الدعم الحسي، السلوك، الرعاية اليومية.</p>
+            <div class="reqs"><span>US-P16</span><span>FR-MOB-36</span><span>FR-MOB-37</span><span>UIR-MOB-31</span><span>UIR-MOB-32</span><span>UIR-MOB-33</span></div></div>
+        </div>
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>9:00</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body">
+              <div class="apphead"><span class="iconbtn"><svg class="i sm"><use href="#back"/></svg></span><h2>Notifications</h2></div>
+              <span class="label">Send me alerts for</span>
+              <div class="card tight list">
+                <div class="li"><div class="grow"><h4>SOS and falls</h4><p>Always on, can't be turned off</p></div><span class="toggle on" style="opacity:.5"></span></div>
+                <div class="li"><div class="grow"><h4>Leaving a safe zone</h4></div><span class="toggle on"></span></div>
+                <div class="li"><div class="grow"><h4>AI stress alerts</h4><p>Only high stress</p></div><span class="toggle on"></span></div>
+                <div class="li"><div class="grow"><h4>Medicine reminders</h4></div><span class="toggle on"></span></div>
+                <div class="li"><div class="grow"><h4>Low watch battery</h4><p>Below 20%</p></div><span class="toggle"></span></div>
+              </div>
+              <span class="label">Quiet hours</span>
+              <div class="card tight row"><svg class="i sm"><use href="#moon"/></svg><div class="grow"><h4>10 PM – 6 AM</h4><p class="muted small">Only emergencies make sound</p></div><span class="toggle on"></span></div>
+              <span class="label">How the watch alerts Omar</span>
+              <div class="seg"><div>Vibrate</div><div class="on">Vibrate + light</div><div>Light</div></div>
+            </div>
+          </div></div>
+          <div class="cap"><h5>إعدادات التنبيهات</h5><p>ولي الأمر يختار التنبيهات اللي توصله وأوقات الهدوء، ويختار شكل تنبيه الساعة للطفل (اهتزاز أو إضاءة).</p>
+            <div class="reqs"><span>US-P13</span><span>FR-MOB-20</span><span>UR-17</span><span>UIR-MOB-34</span></div></div>
+        </div>
+
+        <div class="shot">
+          <div class="phone ui"><div class="scr">
+            <div class="sb"><span>9:00</span><span class="notch"></span><span class="bat"></span></div>
+            <div class="body">
+              <div class="apphead"><span class="iconbtn"><svg class="i sm"><use href="#back"/></svg></span><h2>Omar's watch</h2></div>
+              <div class="card row" style="gap:12px"><div style="width:52px;height:52px;border-radius:50%;background:var(--ink);display:grid;place-items:center;border:4px solid var(--calm);color:#fff"><svg class="i"><use href="#watch"/></svg></div>
+                <div class="grow"><h4 style="font-size:14px">AC-1027 · Connected</h4><p class="muted small">Battery 64% · about 18 h left</p><p class="muted small">Last sync 2 min ago</p></div></div>
+              <span class="label">Calming sounds on the watch</span>
+              <div class="card tight list">
+                <div class="li"><span class="ic"><svg class="i sm"><use href="#music"/></svg></span><div class="grow"><h4>Mom's lullaby</h4><p>3:05 · recorded by you</p></div><span class="pill calm">Default</span></div>
+                <div class="li"><span class="ic"><svg class="i sm"><use href="#music"/></svg></span><div class="grow"><h4>Rain sounds</h4><p>10:00</p></div></div>
+              </div>
+              
+              <span class="label">Voice message if Omar gets lost</span>
+              <div class="card tight row"><span class="ic high"><svg class="i sm"><use href="#mic"/></svg></span><div class="grow"><h4>"My name is Omar. Please call my mom…"</h4><p class="muted small">0:09 · plays after SOS or when lost</p></div><svg class="i sm"><use href="#play"/></svg></div>
+              <span class="btn ghost block"><svg class="i sm"><use href="#mic"/></svg>Record again</span>
+            </div>
+          </div></div>
+          <div class="cap"><h5>الساعة والأصوات</h5><p>حالة الساعة والبطارية وآخر مزامنة، واختيار الأصوات المهدّئة، وتسجيل الرسالة الصوتية للطوارئ.</p>
+            <div class="reqs"><span>US-P14</span><span>FR-MOB-38</span><span>FR-MOB-39</span><span>FR-SW-07</span><span>FR-SW-14</span><span>UIR-MOB-35</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHATBOT ================= -->
+<section class="sec" id="bot">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>المساعد الذكي لولي الأمر</h2>
+      <p>شات بوت فيه قسمين واضحين: «استشارة طبية» و«تغذية وأكل». بيجاوب من كتب ومقالات موثوقة ويكتب المصدر، وبيعرف تفضيلات أكل الطفل من ملفه. وفي تنبيه ظاهر دايمًا إنه مش بديل عن الدكتور.</p>
+    </div>
+    <div class="gallery">
+
+      <div class="shot">
+        <div class="phone ui"><div class="scr">
+          <div class="sb"><span>9:00</span><span class="notch"></span><span class="bat"></span></div>
+          <div class="body">
+            <div class="apphead"><h2>Ask AI</h2><span class="iconbtn"><svg class="i sm"><use href="#clock"/></svg></span></div>
+            <p class="muted">What do you need help with today?</p>
+            <div class="card col" style="gap:8px;border-color:var(--peri);border-width:2px">
+              <div class="row"><span class="ic" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--peri-soft);color:var(--peri-ink)"><svg class="i"><use href="#steth"/></svg></span><div class="grow"><h4 style="font-size:15px">Medical consultation</h4><p class="muted small">Behavior, sensory needs, daily challenges</p></div><svg class="i sm"><use href="#chev"/></svg></div>
+            </div>
+            <div class="card col" style="gap:8px;border-color:var(--calm);border-width:2px">
+              <div class="row"><span class="ic calm" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center"><svg class="i"><use href="#leaf"/></svg></span><div class="grow"><h4 style="font-size:15px">Nutrition and food</h4><p class="muted small">Picky eating, recipes, new foods</p></div><svg class="i sm"><use href="#chev"/></svg></div>
+            </div>
+            <div class="disclaimer"><svg class="i sm"><use href="#info"/></svg><span>Answers are for learning and guidance. They don't replace Omar's doctor or a nutrition specialist.</span></div>
+            <span class="label">Recent</span>
+            <div class="card tight list">
+              <div class="li"><span class="ic"><svg class="i sm"><use href="#steth"/></svg></span><div class="grow"><h4>Covering ears at the supermarket</h4><p>Yesterday</p></div></div>
+              <div class="li"><span class="ic calm"><svg class="i sm"><use href="#leaf"/></svg></span><div class="grow"><h4>He only eats white foods</h4><p>Sun 1 Nov</p></div></div>
+            </div>
+          </div>
+          <div class="tabbar"><div><svg class="i"><use href="#home"/></svg>Home</div><div><svg class="i"><use href="#map"/></svg>Map</div><div><svg class="i"><use href="#bell"/></svg>Alerts</div><div><svg class="i"><use href="#pill"/></svg>Care</div><div class="on"><svg class="i"><use href="#chat"/></svg>Ask AI</div></div>
+        </div></div>
+        <div class="cap"><h5>اختيار نوع الاستشارة</h5><p>القسمين باينين من أول نظرة بلونين مختلفين، والتنبيه القانوني ظاهر.</p>
+          <div class="reqs"><span>US-P15</span><span>FR-MOB-21</span><span>FR-MOB-22</span><span>UIR-MOB-20</span><span>UIR-MOB-21</span><span>UIR-MOB-27</span><span>UIR-MOB-30</span></div></div>
+      </div>
+
+      <div class="shot">
+        <div class="phone ui"><div class="scr">
+          <div class="sb"><span>9:04</span><span class="notch"></span><span class="bat"></span></div>
+          <div class="apphead" style="padding:4px 16px 8px;border-bottom:1px solid var(--line);background:#fff"><span class="iconbtn"><svg class="i sm"><use href="#back"/></svg></span><div class="grow"><h2 style="font-size:15px">Medical consultation</h2><p class="small" style="color:var(--peri);font-weight:700">About Omar, 8</p></div></div>
+          <div class="body" style="gap:8px;padding-top:10px">
+            <div class="bubble me">Omar covers his ears and cries at the supermarket. How can I help him?</div>
+            <div class="bubble bot">This is common with sound sensitivity. Things that often help:
+              <ol><li>Noise-reducing headphones before you go in.</li><li>Shop at quiet times, like early morning.</li><li>Show him a picture list of the trip so he knows when it ends.</li><li>Agree on a signal he can use when he needs a break.</li></ol>
+              <div class="src"><span>Autism Speaks toolkit</span><span>NHS: sensory needs</span></div>
+            </div>
+            <div class="bubble bot" style="background:#FFF7E8;border-color:#F3DFB8">If he hurts himself or this gets worse quickly, talk to his doctor. <b style="color:var(--peri-ink)">Find a specialist</b></div>
+          </div>
+          <div class="composer"><div class="in">Ask about Omar…</div><span class="send"><svg class="i sm"><use href="#send"/></svg></span></div>
+        </div></div>
+        <div class="cap"><h5>استشارة طبية</h5><p>إجابة عملية بخطوات ومصادر، ورسائل الأهل بلون مختلف عن البوت، وتوجيه للمختص لما الحالة تستدعي.</p>
+          <div class="reqs"><span>FR-MOB-23…27</span><span>FR-MOB-35</span><span>FR-AI-13</span><span>FR-AI-14</span><span>UIR-MOB-24…28</span></div></div>
+      </div>
+
+      <div class="shot">
+        <div class="phone ui"><div class="scr">
+          <div class="sb"><span>9:10</span><span class="notch"></span><span class="bat"></span></div>
+          <div class="apphead" style="padding:4px 16px 8px;border-bottom:1px solid var(--line);background:#fff"><span class="iconbtn"><svg class="i sm"><use href="#back"/></svg></span><div class="grow"><h2 style="font-size:15px">Nutrition and food</h2><p class="small" style="color:var(--calm);font-weight:700">Using: gluten-free, soft textures</p></div></div>
+          <div class="body" style="gap:8px;padding-top:10px">
+            <div class="bubble me">He only eats plain white foods. Any ideas to add vegetables?</div>
+            <div class="bubble bot" style="max-width:96%">Start from foods he already accepts and change one small thing at a time.
+              <div class="card tight" style="margin-top:8px;background:var(--paper)">
+                <div class="row between"><h4>Cauliflower mash</h4><span class="pill calm">Gluten-free</span></div>
+                <p class="small muted">15 min · soft · looks like his usual mashed potato</p>
+                <ul style="font-size:11.5px"><li>Potato and cauliflower, half and half</li><li>Butter and a pinch of salt</li><li>Blend until very smooth</li></ul>
+                <p class="small" style="margin-top:4px"><b>Presentation:</b> serve in his favorite bowl, shaped with an ice-cream scoop.</p>
+              </div>
+              <p class="small" style="margin-top:6px">Next week, try 70% cauliflower.</p>
+              <div class="src"><span>Feeding guide, CHOP</span></div>
+            </div>
+          </div>
+          <div class="composer"><div class="in">Ask about food…</div><span class="send"><svg class="i sm"><use href="#send"/></svg></span></div>
+        </div></div>
+        <div class="cap"><h5>استشارة غذائية</h5><p>وصفات واقتراحات تقديم بتراعي تفضيلات وقيود الطفل من ملفه، وخطة تدريجية لإدخال أكل جديد.</p>
+          <div class="reqs"><span>FR-MOB-28…32</span><span>FR-AI-16</span><span>UIR-MOB-29</span><span>NFR-ACC-05</span></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARENT WEB DASHBOARD ================= -->
+<section class="sec" id="parent-web">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>داشبورد ولي الأمر على الويب</h2>
+      <p>نفس حساب منى على الموبايل بيفتح من اللابتوب أو الكمبيوتر. نفس البيانات ونفس التنبيهات، بس الشاشة الكبيرة بتعرض أكتر في نظرة واحدة: حالة عمر والخريطة والأدوية والتنبيهات جنب بعض. أي حاجة تتعمل هنا بتظهر في التطبيق فورًا والعكس.</p>
+    </div>
+
+    <!-- home -->
+    <div class="group">
+      <h3>الرئيسية: كل حاجة عن عمر في شاشة واحدة</h3>
+      <p>حالة عمر بلون الحلقة، القياسات مع المعدل الطبيعي بتاعه، مكانه على الخريطة، يومه بالترتيب، والدواء الجاي. ولو عندها أكتر من طفل تبدّل من فوق.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">my.assistivecare.app/home</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="row" style="gap:6px;padding:0 6px 8px">
+              <span class="row" style="gap:6px;background:#343A68;border-radius:10px;padding:5px 8px;flex:1;color:#fff;font-weight:700;font-size:12px"><div class="ring sm"><div class="av">OH</div></div>Omar</span>
+              <span class="row" style="gap:6px;border-radius:10px;padding:5px 8px;flex:1;font-weight:600;font-size:12px"><div class="ring sm"><div class="av">SH</div></div>Salma</span>
+            </div>
+            <a class="on"><svg class="i sm"><use href="#home"/></svg>Home</a>
+            <a><svg class="i sm"><use href="#map"/></svg>Location and zones</a>
+            <a><svg class="i sm"><use href="#bell"/></svg>Alerts<span class="n">1</span></a>
+            <a><svg class="i sm"><use href="#chart"/></svg>Health and stress</a>
+            <a><svg class="i sm"><use href="#pill"/></svg>Medicines</a>
+            <div class="grp">Support</div>
+            <a><svg class="i sm"><use href="#chat"/></svg>Ask AI</a>
+            <a><svg class="i sm"><use href="#book"/></svg>Library</a>
+            <div class="grp">Account</div>
+            <a><svg class="i sm"><use href="#user"/></svg>Omar's profile</a>
+            <a><svg class="i sm"><use href="#watch"/></svg>Watch and sounds</a>
+            <a><svg class="i sm"><use href="#gear"/></svg>Notifications</a>
+            <div class="me"><div class="ring sm off"><div class="av">MH</div></div><div><b>Mona Hassan</b><span>Parent</span></div></div>
+          </nav>
+          <div class="main">
+            <div class="top"><div><h2>Hi, Mona</h2><p class="muted">Tuesday, 4 November · Omar's watch synced 2 min ago</p></div><span class="sp"></span><span class="iconbtn"><svg class="i sm"><use href="#bell"/></svg><span class="dot"></span></span></div>
+
+            <div class="card row" style="gap:16px;padding:16px">
+              <div class="ring lg" style="width:76px;height:76px"><div class="av" style="font-size:22px">OH</div></div>
+              <div style="min-width:200px"><h3 style="font-size:20px">Omar is calm</h3><p class="muted">Within his usual range · updated 1 min ago</p><p class="small" style="color:var(--calm);font-weight:700;margin-top:2px">Calm 91% of today</p></div>
+              <div class="vitals grow" style="grid-template-columns:repeat(4,1fr);gap:10px">
+                <div class="vital"><span>Heart rate</span><b>92 <small style="font-size:11px;color:var(--muted)">bpm</small></b><span>usual 78–102</span></div>
+                <div class="vital"><span>SpO₂</span><b>98%</b><span>usual 96–99</span></div>
+                <div class="vital"><span>Temperature</span><b>36.7°</b><span>usual 36.3–37.0</span></div>
+                <div class="vital"><span>Watch</span><b>64%</b><span>connected</span></div>
+              </div>
+            </div>
+
+            <div class="g2">
+              <div class="tcard">
+                <div class="hd"><h4>Where Omar is now</h4><span class="pill calm">Inside Al Noor School zone</span><b class="small" style="color:var(--peri)">Open map</b></div>
+                <div class="map" style="height:220px;border-radius:0">
+                  <svg class="streets" viewBox="0 0 600 220" preserveAspectRatio="none"><path d="M0 80 H600 M0 175 H600 M160 0 V220 M420 0 V220 M0 20 L600 210" stroke="#fff" stroke-width="13" fill="none"/><rect x="470" y="0" width="130" height="70" fill="#D4E8DA"/></svg>
+                  <div class="zone" style="left:290px;top:120px;width:150px;height:150px"></div>
+                  <div class="zone-label" style="left:290px;top:200px">Al Noor School</div>
+                  <div class="pin" style="left:300px;top:110px"><div class="ring sm"><div class="av">OH</div></div></div>
+                  <div class="zone" style="left:70px;top:60px;width:90px;height:90px"></div>
+                  <div class="zone-label" style="left:70px;top:108px">Home</div>
+                </div>
+              </div>
+              <div class="tcard"><div class="hd"><h4>Omar's day</h4><b class="small" style="color:var(--peri)">Full history</b></div>
+                <div class="tl" style="padding:12px 14px">
+                  <div class="ev"><time>10:30</time><span class="d calm"></span><div><h4>Calm at school</h4><p>92 bpm · inside zone</p></div></div>
+                  <div class="ev"><time>08:12</time><span class="d mild"></span><div><h4>Heart rate 131 for 6 min</h4><p>School yard · you noted "playing"</p></div></div>
+                  <div class="ev"><time>08:05</time><span class="d calm"></span><div><h4>Arrived at school</h4><p>Entered Al Noor School zone</p></div></div>
+                  <div class="ev"><time>08:00</time><span class="d"></span><div><h4>Ritalin 10 mg given</h4><p>Confirmed by you</p></div></div>
+                </div></div>
+            </div>
+
+            <div class="g3">
+              <div class="kpi" style="background:var(--peri-soft);border-color:#CFD2FA"><span class="label"><svg class="i sm"><use href="#pill"/></svg>Next medicine</span><b style="font-size:17px">Ritalin 10 mg · 1:00 PM</b><div class="row between" style="margin-top:6px"><span class="muted small">Reminder goes to the watch</span><span class="btn sm">Mark as given</span></div></div>
+              <div class="kpi"><span class="label"><svg class="i sm"><use href="#heart"/></svg>Heart rate today</span>
+                <svg viewBox="0 0 260 60" style="width:100%;height:60px"><rect x="0" y="20" width="260" height="22" fill="var(--calm-soft)"/><polyline points="0,34 30,32 50,36 70,8 85,14 100,30 130,33 160,31 190,34 220,30 260,32" fill="none" stroke="var(--peri)" stroke-width="2"/></svg></div>
+              <div class="kpi"><span class="label"><svg class="i sm" style="color:var(--peri)"><use href="#spark"/></svg>AI noticed this week</span><p style="font-size:12.5px;margin-top:4px">Stress goes up on days with outings to busy places. Try headphones before the mall.</p></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>الرئيسية على الويب لولي الأمر</h5><p>نفس معلومات الصفحة الرئيسية في الموبايل، بس كلها ظاهرة مرة واحدة من غير تنقّل.</p>
+        <div class="reqs"><span>US-P03</span><span>US-P05</span><span>US-P14</span><span>UR-03</span><span>UR-05</span><span>UR-14</span><span>NFR-COM-02</span></div></div></div>
+    </div>
+
+    <!-- alerts + feedback -->
+    <div class="group">
+      <h3>التنبيهات وملاحظات الأم</h3>
+      <p>قايمة التنبيهات على الشمال، وتفاصيل التنبيه على اليمين: الرسم البياني، المكان، وخانة «إيه اللي كان بيحصل؟» اللي بتوصل للدكتور.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">my.assistivecare.app/alerts</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="row" style="gap:6px;padding:0 6px 8px">
+              <span class="row" style="gap:6px;background:#343A68;border-radius:10px;padding:5px 8px;flex:1;color:#fff;font-weight:700;font-size:12px"><div class="ring sm high"><div class="av">OH</div></div>Omar</span>
+              <span class="row" style="gap:6px;border-radius:10px;padding:5px 8px;flex:1;font-weight:600;font-size:12px"><div class="ring sm"><div class="av">SH</div></div>Salma</span>
+            </div>
+            <a><svg class="i sm"><use href="#home"/></svg>Home</a>
+            <a><svg class="i sm"><use href="#map"/></svg>Location and zones</a>
+            <a class="on"><svg class="i sm"><use href="#bell"/></svg>Alerts<span class="n">1</span></a>
+            <a><svg class="i sm"><use href="#chart"/></svg>Health and stress</a>
+            <a><svg class="i sm"><use href="#pill"/></svg>Medicines</a>
+            <div class="grp">Support</div>
+            <a><svg class="i sm"><use href="#chat"/></svg>Ask AI</a>
+            <a><svg class="i sm"><use href="#book"/></svg>Library</a>
+            <div class="grp">Account</div>
+            <a><svg class="i sm"><use href="#user"/></svg>Omar's profile</a>
+            <a><svg class="i sm"><use href="#watch"/></svg>Watch and sounds</a>
+            <a><svg class="i sm"><use href="#gear"/></svg>Notifications</a>
+            <div class="me"><div class="ring sm off"><div class="av">MH</div></div><div><b>Mona Hassan</b><span>Parent</span></div></div>
+          </nav>
+          <div class="main">
+            <div class="top"><h2>Alerts</h2><span class="sp"></span><div class="chips"><span class="chip on">All</span><span class="chip">Emergency</span><span class="chip">AI</span><span class="chip">Medicine</span><span class="chip">Watch</span></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:14px">
+              <div class="tcard">
+                <div class="list" style="padding:0 14px">
+                  <div class="li" style="background:var(--high-soft);margin:0 -14px;padding:10px 14px"><span class="ic high"><svg class="i sm"><use href="#sos"/></svg></span><div class="grow"><h4>SOS pressed</h4><p>Today 10:42 · near City Mall gate 2</p></div><span class="pill high">New</span></div>
+                  <div class="li"><span class="ic high"><svg class="i sm"><use href="#zone"/></svg></span><div class="grow"><h4>Left City Mall zone</h4><p>Today 10:38 · 230 m outside</p></div></div>
+                  <div class="li"><span class="ic mild"><svg class="i sm"><use href="#spark"/></svg></span><div class="grow"><h4>AI: high stress</h4><p>Today 10:36 · 131 bpm</p></div></div>
+                  <div class="li"><span class="ic"><svg class="i sm"><use href="#pill"/></svg></span><div class="grow"><h4>Ritalin given</h4><p>Today 8:00 · confirmed by you</p></div></div>
+                  <div class="li"><span class="ic mild"><svg class="i sm"><use href="#fall"/></svg></span><div class="grow"><h4>Possible fall</h4><p>Yesterday 4:12 PM · note added</p></div></div>
+                  <div class="li"><span class="ic gray"><svg class="i sm"><use href="#battery"/></svg></span><div class="grow"><h4>Watch battery 15%</h4><p>Yesterday 9:05 PM</p></div></div>
+                </div>
+              </div>
+              <div class="tcard">
+                <div class="hd"><span class="ic high" style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center"><svg class="i sm"><use href="#sos"/></svg></span><h4 style="font-size:15px">Omar pressed SOS · Today 10:42 AM</h4><span class="pill mild">Doctor will review</span></div>
+                <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px">
+                  <div class="g2e" style="gap:10px">
+                    <div class="map" style="height:120px">
+                      <svg class="streets" viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 50 H300 M0 100 H300 M90 0 V120 M220 0 V120" stroke="#fff" stroke-width="9" fill="none"/></svg>
+                      <div class="zone out" style="left:110px;top:60px;width:90px;height:90px"></div>
+                      <div class="pin" style="left:220px;top:30px"><div class="ring sm high"><div class="av">OH</div></div></div>
+                    </div>
+                    <div class="card tight"><span class="label">Heart rate around the alert</span>
+                      <svg viewBox="0 0 200 80" style="width:100%;height:80px"><rect x="0" y="34" width="200" height="22" fill="var(--calm-soft)"/><polyline points="0,48 30,46 60,44 80,20 100,10 120,14 140,36 170,44 200,46" fill="none" stroke="var(--high)" stroke-width="2.2"/></svg></div>
+                  </div>
+                  <p>Omar left the City Mall zone, his heart rate rose to <b>131 bpm</b> (usual 78–102), then he pressed SOS. The watch played your voice message. He was back in the zone at 10:51.</p>
+                  <div class="disclaimer"><svg class="i sm"><use href="#info"/></svg><span>AI results are decision support from the watch data, not a diagnosis.</span></div>
+                  <span class="label">What was happening? Dr. Laila sees your note.</span>
+                  <div class="chips"><span class="chip on">Crowded or loud place</span><span class="chip">Change in routine</span><span class="chip">Playing or running</span><span class="chip">Not sure</span></div>
+                  <div class="field"><div class="in area">He got lost near gate 2. Calmed down once he saw me.</div></div>
+                  <div class="row" style="gap:8px;justify-content:flex-end"><span class="btn ghost sm">Mark as handled</span><span class="btn sm">Save note</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>التنبيهات وإضافة ملاحظة</h5><p>الأم تكتب السبب من الكمبيوتر بسهولة، والملاحظة بتظهر للدكتور في الخط الزمني.</p>
+        <div class="reqs"><span>US-P07</span><span>US-P10</span><span>US-P12</span><span>UR-07</span><span>UR-10</span><span>UR-12</span><span>NFR-SAF-03</span></div></div></div>
+    </div>
+
+    <!-- zones + meds + stress -->
+    <div class="group">
+      <h3>المناطق الآمنة والأدوية وتاريخ التوتر</h3>
+      <p>الشاشة الكبيرة أسهل في رسم المناطق على الخريطة، وفي متابعة جدول الأدوية للأسبوع كله.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">my.assistivecare.app/zones</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="row" style="gap:6px;padding:0 6px 8px">
+              <span class="row" style="gap:6px;background:#343A68;border-radius:10px;padding:5px 8px;flex:1;color:#fff;font-weight:700;font-size:12px"><div class="ring sm"><div class="av">OH</div></div>Omar</span>
+              <span class="row" style="gap:6px;border-radius:10px;padding:5px 8px;flex:1;font-weight:600;font-size:12px"><div class="ring sm"><div class="av">SH</div></div>Salma</span>
+            </div>
+            <a><svg class="i sm"><use href="#home"/></svg>Home</a>
+            <a class="on"><svg class="i sm"><use href="#map"/></svg>Location and zones</a>
+            <a><svg class="i sm"><use href="#bell"/></svg>Alerts</a>
+            <a><svg class="i sm"><use href="#chart"/></svg>Health and stress</a>
+            <a><svg class="i sm"><use href="#pill"/></svg>Medicines</a>
+            <div class="grp">Support</div>
+            <a><svg class="i sm"><use href="#chat"/></svg>Ask AI</a>
+            <a><svg class="i sm"><use href="#book"/></svg>Library</a>
+            <div class="grp">Account</div>
+            <a><svg class="i sm"><use href="#user"/></svg>Omar's profile</a>
+            <a><svg class="i sm"><use href="#watch"/></svg>Watch and sounds</a>
+            <a><svg class="i sm"><use href="#gear"/></svg>Notifications</a>
+            <div class="me"><div class="ring sm off"><div class="av">MH</div></div><div><b>Mona Hassan</b><span>Parent</span></div></div>
+          </nav>
+          <div class="main">
+            <div class="top"><h2>Location and safe zones</h2><span class="sp"></span><span class="select"><svg class="i sm"><use href="#cal"/></svg>Today<svg class="i sm"><use href="#down"/></svg></span><span class="btn sm"><svg class="i sm"><use href="#plus"/></svg>Add zone</span></div>
+            <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:14px">
+              <div class="map" style="height:330px;border:1px solid var(--line)">
+                <svg class="streets" viewBox="0 0 640 330" preserveAspectRatio="none"><path d="M0 90 H640 M0 240 H640 M150 0 V330 M450 0 V330 M0 30 L640 320" stroke="#fff" stroke-width="14" fill="none"/><path d="M80 280 C160 260 200 170 280 150 S400 120 470 110" stroke="var(--peri)" stroke-width="3.5" fill="none"/><circle cx="80" cy="280" r="6" fill="#fff" stroke="var(--peri)" stroke-width="3"/><rect x="520" y="250" width="120" height="80" fill="#D4E8DA"/></svg>
+                <div class="zone" style="left:80px;top:280px;width:100px;height:100px"></div><div class="zone-label" style="left:80px;top:300px">Home</div>
+                <div class="zone" style="left:470px;top:110px;width:170px;height:170px;border-style:solid;border-color:var(--peri);background:rgba(91,99,230,.12)"></div><div class="zone-label" style="left:470px;top:170px">Al Noor School · editing</div>
+                <div class="pin" style="left:478px;top:104px"><div class="ring sm"><div class="av">OH</div></div></div>
+                <div class="zone" style="left:260px;top:40px;width:80px;height:80px"></div><div class="zone-label" style="left:260px;top:72px">Grandma's house</div>
+              </div>
+              <div class="col" style="gap:12px">
+                <div class="tcard"><div class="hd"><h4>Edit Al Noor School</h4></div>
+                  <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px">
+                    <div class="field"><span class="label">Radius · 150 m</span><div style="position:relative;height:20px"><div class="bar" style="position:absolute;top:7px;left:0;right:0"><i style="width:38%;background:var(--peri)"></i></div><span style="position:absolute;left:36%;top:0;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--peri)"></span></div></div>
+                    <div class="row between"><span>Alert me when Omar leaves</span><span class="toggle on"></span></div>
+                    <div class="row between"><span>School days, 7 AM–3 PM</span><span class="toggle on"></span></div>
+                    <div class="row" style="gap:8px"><span class="btn ghost sm" style="color:var(--high)"><svg class="i sm"><use href="#trash"/></svg>Delete zone</span><span class="btn sm grow">Save zone</span></div>
+                  </div></div>
+                <div class="tcard"><div class="hd"><h4>Today's places</h4></div>
+                  <div class="tl" style="padding:12px 14px 2px">
+                    <div class="ev"><time>8:05</time><span class="d calm"></span><div><h4>Al Noor School</h4><p>Now · inside zone</p></div></div>
+                    <div class="ev"><time>7:40</time><span class="d"></span><div><h4>On the way</h4><p>25 min · 4.2 km</p></div></div>
+                    <div class="ev"><time>7:00</time><span class="d calm"></span><div><h4>Home</h4><p>Left at 7:40</p></div></div>
+                  </div></div>
+              </div>
+            </div>
+            <div class="g2e">
+              <div class="tcard"><div class="hd"><h4>Medicines this week</h4><b class="small" style="color:var(--calm)">12 of 13 given</b><span class="btn ghost sm"><svg class="i sm"><use href="#plus"/></svg>Add medicine</span></div>
+                <table class="t">
+                  <tr><th>Medicine</th><th>Sat</th><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th></tr>
+                  <tr><td><b>Ritalin 10 mg</b> <span class="muted small">8 AM</span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td class="muted">—</td></tr>
+                  <tr><td><b>Ritalin 10 mg</b> <span class="muted small">1 PM</span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check part">!</span></td><td><span class="btn sm" style="height:24px">Mark given</span></td><td class="muted">—</td></tr>
+                  <tr><td><b>Melatonin 3 mg</b> <span class="muted small">8:30 PM</span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td class="muted">Tonight</td><td class="muted">—</td></tr>
+                </table></div>
+              <div class="tcard"><div class="hd"><h4>Stress this week</h4><div class="legend"><span><i style="background:var(--calm)"></i>Calm</span><span><i style="background:var(--mild)"></i>Initial</span><span><i style="background:var(--high)"></i>High</span></div></div>
+                <div style="padding:10px 14px">
+                  <svg viewBox="0 0 300 100" style="width:100%;height:100px" font-family="Figtree" font-size="8" fill="#6B7090">
+                    <g><rect x="10" y="6" width="28" height="64" rx="3" fill="var(--calm)"/><rect x="10" y="70" width="28" height="8" fill="var(--mild)"/></g>
+                    <g><rect x="52" y="6" width="28" height="52" rx="3" fill="var(--calm)"/><rect x="52" y="58" width="28" height="14" fill="var(--mild)"/><rect x="52" y="72" width="28" height="6" fill="var(--high)"/></g>
+                    <g><rect x="94" y="6" width="28" height="60" rx="3" fill="var(--calm)"/><rect x="94" y="66" width="28" height="12" fill="var(--mild)"/></g>
+                    <g><rect x="136" y="6" width="28" height="46" rx="3" fill="var(--calm)"/><rect x="136" y="52" width="28" height="16" fill="var(--mild)"/><rect x="136" y="68" width="28" height="10" fill="var(--high)"/></g>
+                    <g><rect x="178" y="6" width="28" height="64" rx="3" fill="var(--calm)"/><rect x="178" y="70" width="28" height="8" fill="var(--mild)"/></g>
+                    <g><rect x="220" y="6" width="28" height="70" rx="3" fill="var(--calm)"/><rect x="220" y="76" width="28" height="2" fill="var(--mild)"/></g>
+                    <g><rect x="262" y="6" width="28" height="44" rx="3" fill="var(--calm)"/><rect x="262" y="50" width="28" height="16" fill="var(--mild)"/><rect x="262" y="66" width="28" height="12" fill="var(--high)"/></g>
+                    <text x="16" y="94">Wed</text><text x="58" y="94">Thu</text><text x="101" y="94">Fri</text><text x="142" y="94">Sat</text><text x="184" y="94">Sun</text><text x="225" y="94">Mon</text><text x="268" y="94">Tue</text>
+                  </svg>
+                  <p class="small muted">Baseline ready · learned from 21 days</p>
+                </div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>المناطق الآمنة والأدوية والتوتر على الويب</h5><p>رسم وتعديل المناطق على خريطة كبيرة، جدول الأدوية للأسبوع مع «تم الإعطاء»، وتوزيع حالات التوتر.</p>
+        <div class="reqs"><span>US-P04</span><span>US-P06</span><span>US-P08</span><span>US-P09</span><span>US-P11</span><span>UR-04</span><span>UR-06</span><span>UR-08</span><span>UR-09</span><span>UR-11</span></div></div></div>
+    </div>
+
+    <!-- ask ai + library -->
+    <div class="group">
+      <h3>المساعد الذكي والمكتبة على الويب</h3>
+      <p>الأم تقدر تسأل وهي قاعدة على الكمبيوتر، والوصفات والإجابات الطويلة أسهل في القراءة على شاشة كبيرة. على الشمال المحادثات القديمة ونوع الاستشارة.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">my.assistivecare.app/ask</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="row" style="gap:6px;padding:0 6px 8px">
+              <span class="row" style="gap:6px;background:#343A68;border-radius:10px;padding:5px 8px;flex:1;color:#fff;font-weight:700;font-size:12px"><div class="ring sm"><div class="av">OH</div></div>Omar</span>
+              <span class="row" style="gap:6px;border-radius:10px;padding:5px 8px;flex:1;font-weight:600;font-size:12px"><div class="ring sm"><div class="av">SH</div></div>Salma</span>
+            </div>
+            <a><svg class="i sm"><use href="#home"/></svg>Home</a>
+            <a><svg class="i sm"><use href="#map"/></svg>Location and zones</a>
+            <a><svg class="i sm"><use href="#bell"/></svg>Alerts</a>
+            <a><svg class="i sm"><use href="#chart"/></svg>Health and stress</a>
+            <a><svg class="i sm"><use href="#pill"/></svg>Medicines</a>
+            <div class="grp">Support</div>
+            <a class="on"><svg class="i sm"><use href="#chat"/></svg>Ask AI</a>
+            <a><svg class="i sm"><use href="#book"/></svg>Library</a>
+            <div class="grp">Account</div>
+            <a><svg class="i sm"><use href="#user"/></svg>Omar's profile</a>
+            <a><svg class="i sm"><use href="#watch"/></svg>Watch and sounds</a>
+            <a><svg class="i sm"><use href="#gear"/></svg>Notifications</a>
+            <div class="me"><div class="ring sm off"><div class="av">MH</div></div><div><b>Mona Hassan</b><span>Parent</span></div></div>
+          </nav>
+          <div class="main" style="padding:0;flex-direction:row;gap:0">
+            <div style="width:250px;border-right:1px solid var(--line);background:#fff;padding:14px;display:flex;flex-direction:column;gap:10px">
+              <div class="seg"><div class="on"><svg class="i sm" style="vertical-align:-3px"><use href="#steth"/></svg> Medical</div><div><svg class="i sm" style="vertical-align:-3px"><use href="#leaf"/></svg> Nutrition</div></div>
+              <span class="btn soft sm"><svg class="i sm"><use href="#plus"/></svg>New question</span>
+              <span class="label">Recent</span>
+              <div class="list">
+                <div class="li" style="background:var(--peri-soft);margin:0 -8px;padding:8px;border-radius:9px;border:0"><div class="grow"><h4>Covering ears at the supermarket</h4><p>Today · Medical</p></div></div>
+                <div class="li"><div class="grow"><h4>Sleep after a busy day</h4><p>Sat · Medical</p></div></div>
+                <div class="li"><div class="grow"><h4>He only eats white foods</h4><p>Sun 1 Nov · Nutrition</p></div></div>
+              </div>
+              <span class="label" style="margin-top:6px">From the library</span>
+              <div class="card tight"><span class="pill peri">Sensory support</span><h4 style="margin-top:5px">Building a calm-down corner at home</h4><p class="muted small">6 min read</p></div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+              <div class="row" style="padding:14px 20px;border-bottom:1px solid var(--line);background:#fff"><span class="ic" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--peri-soft);color:var(--peri-ink)"><svg class="i sm"><use href="#steth"/></svg></span><div class="grow"><h4 style="font-size:14px">Medical consultation</h4><p class="small" style="color:var(--peri);font-weight:700">About Omar, 8 · sensitive to loud sounds and crowds</p></div></div>
+              <div style="flex:1;padding:16px 20px;display:flex;flex-direction:column;gap:10px">
+                <div class="disclaimer"><svg class="i sm"><use href="#info"/></svg><span>Answers are for learning and guidance. They don't replace Omar's doctor or a nutrition specialist.</span></div>
+                <div class="bubble me" style="max-width:60%">Omar covers his ears and cries at the supermarket. How can I help him?</div>
+                <div class="bubble bot" style="max-width:72%">This is common with sound sensitivity. Things that often help:
+                  <ol><li>Noise-reducing headphones before you go in.</li><li>Shop at quiet times, like early morning.</li><li>Show him a picture list of the trip so he knows when it ends.</li><li>Agree on a signal he can use when he needs a break.</li></ol>
+                  <div class="src"><span>Autism Speaks toolkit</span><span>NHS: sensory needs</span></div></div>
+                <div class="bubble bot" style="max-width:72%;background:#FFF7E8;border-color:#F3DFB8">If he hurts himself or this gets worse quickly, talk to his doctor. <b style="color:var(--peri-ink)">Find a specialist</b></div>
+              </div>
+              <div class="composer" style="padding:12px 20px"><div class="in">Ask about Omar…</div><span class="send"><svg class="i sm"><use href="#send"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>المساعد الذكي على الويب</h5><p>نفس قسمي الاستشارة (طبي وغذائي) والمصادر والتنبيه إنه مش بديل عن الدكتور، ومعاه اقتراحات من المكتبة.</p>
+        <div class="reqs"><span>US-P15</span><span>US-P16</span><span>UR-15</span><span>UR-16</span><span>FR-MOB-22</span><span>FR-MOB-35</span></div></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= WEB DASHBOARD ================= -->
+<section class="sec" id="web">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>لوحة التحكم (ويب) للأطباء ومقدّمي الرعاية والمدير</h2>
+      <p>د. ليلى طبيبة بتتابع ٦ أطفال. اللوحة بتوريها مين محتاج اهتمام دلوقتي، وتقدر تدخل على ملف أي طفل وتشوف الرسوم البيانية والخط الزمني وملاحظات الأهل. كل مستخدم بيشوف القوائم المسموحة لدوره بس.</p>
+    </div>
+
+    <!-- login -->
+    <div class="group">
+      <h3>تسجيل الدخول حسب الدور</h3>
+      <p>نفس صفحة الدخول للكل، والنظام بيعرف الدور من الحساب ويعرض القوائم المسموحة له بس.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">care.assistivecare.app/login</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;min-height:470px">
+          <div style="background:var(--ink);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between">
+            <div class="row" style="font-weight:800;font-size:17px"><i style="width:24px;height:24px;border-radius:50%;border:4px solid var(--calm)"></i>AssistiveCare</div>
+            <div><h2 style="font-size:28px;line-height:1.2;max-width:420px">One place to follow every child in your care</h2><p style="color:#C9CCE6;margin-top:10px;max-width:420px">Live readings, AI alerts and parents' notes from each child's watch and app.</p></div>
+            <div class="row" style="gap:-6px">
+              <div class="ring sm"><div class="av">OH</div></div><div class="ring sm mild" style="margin-left:-6px"><div class="av">LF</div></div><div class="ring sm high" style="margin-left:-6px"><div class="av">NK</div></div><div class="ring sm" style="margin-left:-6px"><div class="av">YN</div></div>
+              <span style="margin-left:10px;color:#C9CCE6;font-size:12px">6 children monitored right now</span>
+            </div>
+          </div>
+          <div style="display:grid;place-items:center;background:var(--paper)">
+            <div class="col" style="width:330px;gap:12px">
+              <h2 style="font-size:22px">Sign in to the care dashboard</h2>
+              <div class="field"><span class="label">Work email</span><div class="in">laila.mansour@hopecenter.eg</div></div>
+              <div class="field"><span class="label">Password</span><div class="in">••••••••••</div></div>
+              <span class="btn block">Sign in</span>
+              <div class="card tight" style="font-size:12px"><b>What you'll see depends on your role</b>
+                <div class="list" style="margin-top:4px">
+                  <div class="li" style="padding:5px 0"><span class="pill peri">Healthcare professional</span><span class="muted small">Children, vitals, AI results, reports</span></div>
+                  <div class="li" style="padding:5px 0"><span class="pill calm">Caregiver</span><span class="muted small">Assigned children, medicines</span></div>
+                  <div class="li" style="padding:5px 0"><span class="pill gray">Administrator</span><span class="muted small">Users, roles, devices, export</span></div>
+                </div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>دخول آمن وصلاحيات حسب الدور</h5><div class="reqs"><span>US-H01</span><span>FR-WEB-01</span><span>FR-WEB-02</span><span>FR-WEB-03</span><span>UIR-WEB-01</span><span>UIR-WEB-02</span></div></div></div>
+    </div>
+
+    <!-- overview -->
+    <div class="group">
+      <h3>الصفحة الرئيسية: كل الأطفال في شاشة واحدة</h3>
+      <p>الأطفال اللي حالتهم مش هادية بيظهروا الأول، وجنبهم قائمة «محتاج اهتمام» وخريطة صغيرة.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">care.assistivecare.app/overview</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="grp">Monitoring</div>
+            <a class="on"><svg class="i sm"><use href="#home"/></svg>Overview</a>
+            <a><svg class="i sm"><use href="#users"/></svg>Children</a>
+            <a><svg class="i sm"><use href="#map"/></svg>Live map</a>
+            <a><svg class="i sm"><use href="#bell"/></svg>Alerts<span class="n">3</span></a>
+            <div class="grp">Care</div>
+            <a><svg class="i sm"><use href="#pill"/></svg>Medicines</a>
+            <a><svg class="i sm"><use href="#chart"/></svg>Reports</a>
+            <div class="me"><div class="ring sm"><div class="av">LM</div></div><div><b>Dr. Laila Mansour</b><span>Healthcare professional</span></div></div>
+          </nav>
+          <div class="main">
+            <div class="top"><div><h2>Good morning, Dr. Laila</h2><p class="muted">Tuesday, 4 November · 6 children in your care</p></div><span class="sp"></span><span class="search"><svg class="i sm"><use href="#search"/></svg>Search children or watches</span></div>
+            <div class="kpis">
+              <div class="kpi"><span class="label"><i style="width:9px;height:9px;border-radius:50%;background:var(--high)"></i>High stress now</span><b>1</b><span class="muted small">Nour Khaled</span></div>
+              <div class="kpi"><span class="label"><i style="width:9px;height:9px;border-radius:50%;background:var(--mild)"></i>Initial stress now</span><b>1</b><span class="muted small">Lina Farouk</span></div>
+              <div class="kpi"><span class="label"><svg class="i sm"><use href="#bell"/></svg>Open alerts</span><b>3</b><span class="muted small">2 new · 1 in review</span></div>
+              <div class="kpi"><span class="label"><svg class="i sm"><use href="#watch"/></svg>Watches online</span><b>5 / 6</b><span class="muted small">Adam's watch offline 47 min</span></div>
+            </div>
+            <div class="g2">
+              <div class="tcard">
+                <div class="hd"><h4>Children</h4><span class="muted small">Sorted by who needs attention</span></div>
+                <table class="t">
+                  <tr><th>Child</th><th>State (AI)</th><th>Heart rate</th><th>SpO₂</th><th>Temp</th><th>Location</th><th>Watch</th></tr>
+                  <tr style="background:#FFF6F5"><td><div class="row"><div class="ring sm high"><div class="av">NK</div></div><div><b>Nour Khaled</b><div class="muted small">5 yrs</div></div></div></td><td><span class="pill high">High stress</span></td><td><b style="color:var(--high)">131</b> <span class="muted small">usual 80–104</span></td><td>97%</td><td>37.1°</td><td><span class="pill high">Left City Mall</span></td><td>52% · now</td></tr>
+                  <tr><td><div class="row"><div class="ring sm mild"><div class="av">LF</div></div><div><b>Lina Farouk</b><div class="muted small">6 yrs</div></div></div></td><td><span class="pill mild">Initial stress</span></td><td><b>104</b> <span class="muted small">usual 82–100</span></td><td>97%</td><td>36.9°</td><td>Hope Center</td><td style="color:var(--high)">18% · 1 min</td></tr>
+                  <tr><td><div class="row"><div class="ring sm"><div class="av">OH</div></div><div><b>Omar Hassan</b><div class="muted small">8 yrs</div></div></div></td><td><span class="pill calm">Calm</span></td><td><b>92</b> <span class="muted small">usual 78–102</span></td><td>98%</td><td>36.7°</td><td>Al Noor School</td><td>64% · 2 min</td></tr>
+                  <tr><td><div class="row"><div class="ring sm"><div class="av">YN</div></div><div><b>Youssef Nabil</b><div class="muted small">10 yrs</div></div></div></td><td><span class="pill calm">Calm</span></td><td><b>86</b></td><td>98%</td><td>36.5°</td><td>Home</td><td>81% · now</td></tr>
+                  <tr><td><div class="row"><div class="ring sm"><div class="av">MS</div></div><div><b>Mariam Saeed</b><div class="muted small">7 yrs</div></div></div></td><td><span class="pill calm">Calm</span></td><td><b>94</b></td><td>99%</td><td>36.6°</td><td>Al Noor School</td><td>55% · 1 min</td></tr>
+                  <tr><td><div class="row"><div class="ring sm off"><div class="av">AT</div></div><div><b>Adam Tarek</b><div class="muted small">9 yrs</div></div></div></td><td><span class="pill gray">No live data</span></td><td class="muted">—</td><td class="muted">—</td><td class="muted">—</td><td class="muted">Last: Home, 9:58</td><td class="muted">Offline 47 min</td></tr>
+                </table>
+              </div>
+              <div class="col" style="gap:14px">
+                <div class="tcard"><div class="hd"><h4>Needs attention</h4><b class="small" style="color:var(--peri)">All alerts</b></div>
+                  <div class="list" style="padding:0 14px">
+                    <div class="li"><span class="ic high"><svg class="i sm"><use href="#sos"/></svg></span><div class="grow"><h4>Nour pressed SOS</h4><p>10:42 AM · mother notified</p></div><span class="pill high">New</span></div>
+                    <div class="li"><span class="ic mild"><svg class="i sm"><use href="#spark"/></svg></span><div class="grow"><h4>Lina: initial stress 20 min</h4><p>10:20 AM · AI</p></div><span class="pill high">New</span></div>
+                    <div class="li"><span class="ic mild"><svg class="i sm"><use href="#fall"/></svg></span><div class="grow"><h4>Youssef: possible fall</h4><p>6:12 AM · parent note added</p></div><span class="pill mild">In review</span></div>
+                  </div></div>
+                <div class="map" style="height:170px;border:1px solid var(--line)">
+                  <svg class="streets" viewBox="0 0 360 170" preserveAspectRatio="none"><path d="M0 60 H360 M0 130 H360 M90 0 V170 M250 0 V170 M0 10 L360 160" stroke="#fff" stroke-width="10" fill="none"/></svg>
+                  <div class="zone" style="left:120px;top:80px;width:90px;height:90px"></div><div class="zone out" style="left:280px;top:60px;width:80px;height:80px"></div>
+                  <div class="pin" style="left:115px;top:76px"><div class="ring sm"><div class="av">OH</div></div></div>
+                  <div class="pin" style="left:140px;top:98px"><div class="ring sm"><div class="av">MS</div></div></div>
+                  <div class="pin" style="left:320px;top:30px"><div class="ring sm high"><div class="av">NK</div></div></div>
+                  <div class="pin" style="left:40px;top:140px"><div class="ring sm mild"><div class="av">LF</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>متابعة مركزية لأكتر من طفل</h5><div class="reqs"><span>US-H02</span><span>FR-WEB-06</span><span>FR-WEB-07</span><span>FR-WEB-11</span><span>FR-WEB-20</span><span>UIR-WEB-04</span><span>UIR-WEB-05</span><span>NFR-PER-04</span></div></div></div>
+    </div>
+
+    <!-- child record -->
+    <div class="group">
+      <h3>ملف الطفل: القياسات، تحليل الذكاء الاصطناعي، الخط الزمني، ملاحظات الأهل</h3>
+      <p>أهم شاشة للدكتور: كل اللي حصل لنور النهارده في مكان واحد، وملاحظة الأم جنب كل حدث.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">care.assistivecare.app/children/nour-khaled</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="grp">Monitoring</div>
+            <a><svg class="i sm"><use href="#home"/></svg>Overview</a>
+            <a class="on"><svg class="i sm"><use href="#users"/></svg>Children</a>
+            <a><svg class="i sm"><use href="#map"/></svg>Live map</a>
+            <a><svg class="i sm"><use href="#bell"/></svg>Alerts<span class="n">3</span></a>
+            <div class="grp">Care</div>
+            <a><svg class="i sm"><use href="#pill"/></svg>Medicines</a>
+            <a><svg class="i sm"><use href="#chart"/></svg>Reports</a>
+            <div class="me"><div class="ring sm"><div class="av">LM</div></div><div><b>Dr. Laila Mansour</b><span>Healthcare professional</span></div></div>
+          </nav>
+          <div class="main">
+            <div class="top">
+              <div class="ring lg high"><div class="av">NK</div></div>
+              <div><h2>Nour Khaled</h2><p class="muted">5 yrs · Parent: Hoda Khaled, 010 5555 1212 · Watch AC-1052 · 52% · synced now</p></div>
+              <span class="sp"></span><span class="btn ghost sm"><svg class="i sm"><use href="#file"/></svg>Report</span><span class="btn sm"><svg class="i sm"><use href="#edit"/></svg>Edit record</span>
+            </div>
+            <div class="seg" style="width:520px"><div class="on">Today</div><div>Vitals history</div><div>Location</div><div>Medicines</div><div>Parent notes</div></div>
+            <div class="g2">
+              <div class="col" style="gap:14px">
+                <div class="tcard"><div class="hd"><h4>Heart rate and AI state, today</h4><div class="legend"><span><i style="background:var(--calm-soft);border:1px solid var(--calm)"></i>Nour's usual range</span><span><i style="background:var(--peri)"></i>Heart rate</span></div></div>
+                  <div style="padding:10px 14px">
+                    <svg viewBox="0 0 640 170" style="width:100%;height:170px" font-family="Figtree" font-size="9" fill="#6B7090">
+                      <line x1="30" y1="20" x2="640" y2="20" stroke="#E3E5F0"/><line x1="30" y1="70" x2="640" y2="70" stroke="#E3E5F0"/><line x1="30" y1="120" x2="640" y2="120" stroke="#E3E5F0"/>
+                      <text x="0" y="23">140</text><text x="0" y="73">100</text><text x="0" y="123">60</text>
+                      <rect x="30" y="65" width="610" height="30" fill="var(--calm-soft)"/>
+                      <polyline points="30,90 70,88 110,84 150,86 190,80 230,82 270,78 310,84 350,80 390,76 420,70 450,48 470,30 490,26 510,34 530,56 560,72 600,78 640,80" fill="none" stroke="var(--peri)" stroke-width="2.4"/>
+                      <circle cx="490" cy="26" r="4.5" fill="var(--high)"/>
+                      <text x="498" y="20" fill="#D9443C" font-weight="700">131 · SOS</text>
+                      <rect x="30" y="140" width="380" height="9" fill="var(--calm)"/><rect x="410" y="140" width="40" height="9" fill="var(--mild)"/><rect x="450" y="140" width="80" height="9" fill="var(--high)"/><rect x="530" y="140" width="30" height="9" fill="var(--mild)"/><rect x="560" y="140" width="80" height="9" fill="var(--calm)"/>
+                      <text x="30" y="166">7 AM</text><text x="230" y="166">9 AM</text><text x="430" y="166">10 AM</text><text x="620" y="166">11 AM</text>
+                    </svg>
+                    <p class="small muted">Bottom band: AI classification over time. Calm · initial stress · high stress. Baseline from 34 days of readings.</p>
+                  </div></div>
+                <div class="g3">
+                  <div class="kpi"><span class="label"><svg class="i sm"><use href="#heart"/></svg>Heart rate</span><b>131</b><span class="muted small">usual 80–104 bpm</span></div>
+                  <div class="kpi"><span class="label"><svg class="i sm"><use href="#drop"/></svg>SpO₂</span><b>97%</b><span class="muted small">usual 96–99%</span></div>
+                  <div class="kpi"><span class="label"><svg class="i sm"><use href="#thermo"/></svg>Temperature</span><b>37.1°</b><span class="muted small">usual 36.4–37.0°</span></div>
+                </div>
+              </div>
+              <div class="tcard"><div class="hd"><h4>Event timeline</h4><span class="select">All events<svg class="i sm"><use href="#down"/></svg></span></div>
+                <div class="tl" style="padding:12px 14px">
+                  <div class="ev"><time>10:55</time><span class="d"></span><div><h4>Parent note · Hoda</h4><p style="color:var(--ink-2)">"Crowded place. She got lost near gate 2 and calmed down once she saw me."</p></div></div>
+                  <div class="ev"><time>10:42</time><span class="d high"></span><div><h4>SOS pressed</h4><p>Near City Mall gate 2 · voice message played</p></div></div>
+                  <div class="ev"><time>10:38</time><span class="d high"></span><div><h4>Left City Mall safe zone</h4><p>230 m outside · mother notified in 4 s</p></div></div>
+                  <div class="ev"><time>10:36</time><span class="d mild"></span><div><h4>AI: high stress</h4><p>131 bpm vs usual 80–104 · confidence 0.86</p></div></div>
+                  <div class="ev"><time>08:00</time><span class="d calm"></span><div><h4>Medicine given</h4><p>Risperidone 0.5 mg · confirmed by mother</p></div></div>
+                </div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>ملف الطفل والخط الزمني</h5><div class="reqs"><span>US-H03</span><span>US-H04</span><span>US-H05</span><span>FR-WEB-04</span><span>FR-WEB-05</span><span>FR-WEB-10</span><span>FR-WEB-14</span><span>FR-WEB-15</span><span>FR-WEB-19</span><span>UIR-WEB-06</span><span>UIR-WEB-08</span><span>UIR-WEB-09</span><span>UIR-WEB-12</span></div></div></div>
+    </div>
+
+    <!-- alerts + map -->
+    <div class="group">
+      <h3>إدارة التنبيهات والخريطة المباشرة</h3>
+      <p>الدكتور بيغيّر حالة كل تنبيه (جديد، قيد المراجعة، تم الحل، إنذار كاذب)، والخريطة بتعرض كل الأطفال والمناطق الآمنة.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">care.assistivecare.app/alerts</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="grp">Monitoring</div>
+            <a><svg class="i sm"><use href="#home"/></svg>Overview</a>
+            <a><svg class="i sm"><use href="#users"/></svg>Children</a>
+            <a><svg class="i sm"><use href="#map"/></svg>Live map</a>
+            <a class="on"><svg class="i sm"><use href="#bell"/></svg>Alerts<span class="n">3</span></a>
+            <div class="grp">Care</div>
+            <a><svg class="i sm"><use href="#pill"/></svg>Medicines</a>
+            <a><svg class="i sm"><use href="#chart"/></svg>Reports</a>
+            <div class="me"><div class="ring sm"><div class="av">LM</div></div><div><b>Dr. Laila Mansour</b><span>Healthcare professional</span></div></div>
+          </nav>
+          <div class="main">
+            <div class="top"><h2>Alerts</h2><span class="sp"></span><span class="select"><svg class="i sm"><use href="#cal"/></svg>Last 7 days<svg class="i sm"><use href="#down"/></svg></span><span class="select">All children<svg class="i sm"><use href="#down"/></svg></span></div>
+            <div class="chips"><span class="chip on">All · 14</span><span class="chip">SOS · 1</span><span class="chip">Safe zone · 3</span><span class="chip">Fall · 2</span><span class="chip">AI stress · 6</span><span class="chip">Device · 2</span></div>
+            <div class="tcard">
+              <table class="t">
+                <tr><th>Alert</th><th>Child</th><th>Time</th><th>Details</th><th>Parent note</th><th>Status</th></tr>
+                <tr><td><div class="row"><span class="ic high" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center"><svg class="i sm"><use href="#sos"/></svg></span><b>SOS</b></div></td><td>Nour Khaled</td><td>Today 10:42</td><td>Near City Mall gate 2</td><td class="muted">"Crowded place…"</td><td><span class="select" style="color:var(--high)">New<svg class="i sm"><use href="#down"/></svg></span></td></tr>
+                <tr><td><div class="row"><span class="ic high" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center"><svg class="i sm"><use href="#zone"/></svg></span><b>Left safe zone</b></div></td><td>Nour Khaled</td><td>Today 10:38</td><td>City Mall · 230 m outside</td><td class="muted">—</td><td><span class="select" style="color:var(--mild)">In review<svg class="i sm"><use href="#down"/></svg></span></td></tr>
+                <tr><td><div class="row"><span class="ic mild" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center"><svg class="i sm"><use href="#spark"/></svg></span><b>AI: initial stress</b></div></td><td>Lina Farouk</td><td>Today 10:20</td><td>104 bpm · 20 min</td><td class="muted">—</td><td><span class="select" style="color:var(--high)">New<svg class="i sm"><use href="#down"/></svg></span></td></tr>
+                <tr><td><div class="row"><span class="ic mild" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center"><svg class="i sm"><use href="#fall"/></svg></span><b>Possible fall</b></div></td><td>Youssef Nabil</td><td>Today 06:12</td><td>At home</td><td class="muted">"Jumped off bed, fine"</td><td><span class="select" style="color:var(--muted)">False alarm<svg class="i sm"><use href="#down"/></svg></span></td></tr>
+                <tr><td><div class="row"><span class="ic gray" style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center"><svg class="i sm"><use href="#battery"/></svg></span><b>Low battery</b></div></td><td>Lina Farouk</td><td>Today 10:05</td><td>18%</td><td class="muted">—</td><td><span class="select" style="color:var(--calm)">Resolved<svg class="i sm"><use href="#down"/></svg></span></td></tr>
+              </table>
+            </div>
+            <div class="g2e">
+              <div class="map" style="height:210px;border:1px solid var(--line)">
+                <svg class="streets" viewBox="0 0 450 210" preserveAspectRatio="none"><path d="M0 70 H450 M0 160 H450 M120 0 V210 M320 0 V210 M0 20 L450 200" stroke="#fff" stroke-width="12" fill="none"/></svg>
+                <div class="zone" style="left:150px;top:100px;width:110px;height:110px"></div><div class="zone-label" style="left:150px;top:150px">Al Noor School</div>
+                <div class="zone out" style="left:360px;top:80px;width:100px;height:100px"></div><div class="zone-label" style="left:360px;top:126px">City Mall</div>
+                <div class="pin" style="left:145px;top:92px"><div class="ring sm"><div class="av">OH</div></div></div>
+                <div class="pin" style="left:170px;top:118px"><div class="ring sm"><div class="av">MS</div></div></div>
+                <div class="pin" style="left:410px;top:40px"><div class="ring sm high"><div class="av">NK</div></div></div>
+                <div class="pin" style="left:60px;top:180px"><div class="ring sm mild"><div class="av">LF</div></div></div>
+                <div class="pin" style="left:250px;top:30px"><div class="ring sm"><div class="av">YN</div></div></div>
+              </div>
+              <div class="tcard"><div class="hd"><h4>Safe zone exits this week</h4></div>
+                <div class="list" style="padding:0 14px">
+                  <div class="li"><div class="ring sm high"><div class="av">NK</div></div><div class="grow"><h4>Left City Mall</h4><p>Today 10:38 · back in zone 10:51</p></div></div>
+                  <div class="li"><div class="ring sm"><div class="av">YN</div></div><div class="grow"><h4>Left Home</h4><p>Sun 7:20 PM · with father, parent confirmed</p></div></div>
+                  <div class="li"><div class="ring sm"><div class="av">OH</div></div><div class="grow"><h4>Left Al Noor School</h4><p>Thu 1:05 PM · school trip</p></div></div>
+                </div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>التنبيهات والخريطة</h5><div class="reqs"><span>FR-WEB-08</span><span>FR-WEB-09</span><span>FR-WEB-12</span><span>FR-WEB-13</span><span>UIR-WEB-07</span><span>UIR-WEB-10</span><span>UIR-WEB-11</span></div></div></div>
+    </div>
+
+    <!-- medicines + reports -->
+    <div class="group">
+      <h3>الأدوية والتقارير والتصدير</h3>
+      <p>مقدّم الرعاية بيشوف جدول الأدوية وسجل الإعطاء، والدكتور بيعمل تقرير لأي طفل ولأي فترة ويصدّره PDF أو CSV.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">care.assistivecare.app/reports</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="grp">Monitoring</div>
+            <a><svg class="i sm"><use href="#home"/></svg>Overview</a>
+            <a><svg class="i sm"><use href="#users"/></svg>Children</a>
+            <a><svg class="i sm"><use href="#map"/></svg>Live map</a>
+            <a><svg class="i sm"><use href="#bell"/></svg>Alerts<span class="n">3</span></a>
+            <div class="grp">Care</div>
+            <a><svg class="i sm"><use href="#pill"/></svg>Medicines</a>
+            <a class="on"><svg class="i sm"><use href="#chart"/></svg>Reports</a>
+            <div class="me"><div class="ring sm"><div class="av">LM</div></div><div><b>Dr. Laila Mansour</b><span>Healthcare professional</span></div></div>
+          </nav>
+          <div class="main">
+            <div class="top"><h2>Reports</h2><span class="sp"></span><span class="btn ghost sm"><svg class="i sm"><use href="#download"/></svg>Export CSV</span><span class="btn sm"><svg class="i sm"><use href="#download"/></svg>Export PDF</span></div>
+            <div class="row" style="gap:8px"><span class="select">Omar Hassan<svg class="i sm"><use href="#down"/></svg></span><span class="select"><svg class="i sm"><use href="#cal"/></svg>October 2026<svg class="i sm"><use href="#down"/></svg></span><span class="chip on">Vitals</span><span class="chip on">AI states</span><span class="chip on">Events</span><span class="chip on">Medicines</span><span class="chip">Location</span></div>
+            <div class="g2e">
+              <div class="tcard"><div class="hd"><h4>Time in each state, by week</h4><div class="legend"><span><i style="background:var(--calm)"></i>Calm</span><span><i style="background:var(--mild)"></i>Initial</span><span><i style="background:var(--high)"></i>High</span></div></div>
+                <div style="padding:12px 14px">
+                  <svg viewBox="0 0 420 150" style="width:100%;height:150px" font-family="Figtree" font-size="9" fill="#6B7090">
+                    <g transform="translate(20,0)"><rect x="0" y="10" width="60" height="96" fill="var(--calm)" rx="4"/><rect x="0" y="106" width="60" height="16" fill="var(--mild)"/><rect x="0" y="122" width="60" height="6" fill="var(--high)"/><text x="12" y="144">Week 1</text></g>
+                    <g transform="translate(120,0)"><rect x="0" y="10" width="60" height="88" fill="var(--calm)" rx="4"/><rect x="0" y="98" width="60" height="20" fill="var(--mild)"/><rect x="0" y="118" width="60" height="10" fill="var(--high)"/><text x="12" y="144">Week 2</text></g>
+                    <g transform="translate(220,0)"><rect x="0" y="10" width="60" height="102" fill="var(--calm)" rx="4"/><rect x="0" y="112" width="60" height="12" fill="var(--mild)"/><rect x="0" y="124" width="60" height="4" fill="var(--high)"/><text x="12" y="144">Week 3</text></g>
+                    <g transform="translate(320,0)"><rect x="0" y="10" width="60" height="106" fill="var(--calm)" rx="4"/><rect x="0" y="116" width="60" height="10" fill="var(--mild)"/><rect x="0" y="126" width="60" height="2" fill="var(--high)"/><text x="12" y="144">Week 4</text></g>
+                  </svg>
+                  <p class="small muted">High stress time fell from 5% to 2% after the new morning routine (parent note, week 2).</p>
+                </div></div>
+              <div class="tcard"><div class="hd"><h4>Medicine record</h4><span class="muted small">Caregivers see this too</span></div>
+                <table class="t">
+                  <tr><th>Medicine</th><th>Schedule</th><th>Given</th><th>Missed</th><th>On time</th></tr>
+                  <tr><td><b>Ritalin 10 mg</b></td><td>8 AM, 1 PM · school days</td><td>42</td><td style="color:var(--high)">2</td><td>95%</td></tr>
+                  <tr><td><b>Melatonin 3 mg</b></td><td>8:30 PM · daily</td><td>31</td><td>0</td><td>100%</td></tr>
+                </table>
+                <div style="padding:10px 14px;border-top:1px solid var(--line)"><span class="label">Missed doses</span><p class="small">Mon 12 Oct, 1 PM · "school trip" · Thu 22 Oct, 1 PM · no note</p></div>
+              </div>
+            </div>
+            <div class="g3">
+              <div class="kpi"><span class="label">Alerts this month</span><b>9</b><span class="muted small">1 SOS · 2 zone · 6 AI</span></div>
+              <div class="kpi"><span class="label">Average resting heart rate</span><b>74 bpm</b><span class="muted small">−3 vs September</span></div>
+              <div class="kpi"><span class="label">Events with parent notes</span><b>8 of 9</b><span class="muted small">used to review AI accuracy</span></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>التقارير والأدوية</h5><div class="reqs"><span>US-H06</span><span>US-A05</span><span>FR-WEB-16</span><span>FR-WEB-17</span><span>FR-WEB-18</span><span>FR-WEB-24</span><span>UIR-WEB-13</span><span>UIR-WEB-14</span><span>UIR-WEB-15</span></div></div></div>
+    </div>
+
+    <!-- admin -->
+    <div class="group">
+      <h3>شاشات المدير: الساعات والمستخدمين والصلاحيات</h3>
+      <p>المدير بيشوف قوائم مختلفة عن الدكتور: حالة كل ساعة وبطاريتها وآخر مزامنة، وإضافة المستخدمين وتحديد دور كل واحد.</p>
+      <div class="shot desk-shot"><div class="desk-scroll"><div class="desk ui">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">care.assistivecare.app/admin/users</span></div>
+        <div class="app">
+          <nav class="side">
+            <div class="lg"><i></i>AssistiveCare</div>
+            <div class="grp">Records</div>
+            <a><svg class="i sm"><use href="#users"/></svg>Children</a>
+            <a><svg class="i sm"><use href="#watch"/></svg>Devices<span class="n">1</span></a>
+            <div class="grp">Administration</div>
+            <a class="on"><svg class="i sm"><use href="#user"/></svg>Users and roles</a>
+            <a><svg class="i sm"><use href="#download"/></svg>Data export</a>
+            <div class="me"><div class="ring sm off"><div class="av">SA</div></div><div><b>Samir Adel</b><span>Administrator</span></div></div>
+          </nav>
+          <div class="main">
+            <div class="top"><h2>Users and roles</h2><span class="sp"></span><span class="search"><svg class="i sm"><use href="#search"/></svg>Search users</span><span class="btn sm"><svg class="i sm"><use href="#plus"/></svg>Invite user</span></div>
+            <div class="g2">
+              <div class="tcard">
+                <table class="t">
+                  <tr><th>Name</th><th>Role</th><th>Children</th><th>Last active</th><th>Status</th></tr>
+                  <tr><td><b>Dr. Laila Mansour</b><div class="muted small">laila.mansour@hopecenter.eg</div></td><td><span class="pill peri">Healthcare professional</span></td><td>6</td><td>Now</td><td><span class="pill calm">Active</span></td></tr>
+                  <tr><td><b>Rana Ali</b><div class="muted small">rana.ali@hopecenter.eg</div></td><td><span class="pill calm">Caregiver</span></td><td>3</td><td>1 h ago</td><td><span class="pill calm">Active</span></td></tr>
+                  <tr><td><b>Mona Hassan</b><div class="muted small">Parent · mobile app</div></td><td><span class="pill gray">Parent</span></td><td>2</td><td>5 min ago</td><td><span class="pill calm">Active</span></td></tr>
+                  <tr><td><b>Dr. Ahmed Fathy</b><div class="muted small">ahmed.fathy@hopecenter.eg</div></td><td><span class="pill peri">Healthcare professional</span></td><td>4</td><td>—</td><td><span class="pill mild">Invited</span></td></tr>
+                </table>
+              </div>
+              <div class="tcard"><div class="hd"><h4>Role permissions</h4></div>
+                <table class="t">
+                  <tr><th>Permission</th><th>Admin</th><th>Doctor</th><th>Caregiver</th></tr>
+                  <tr><td>View vitals and AI results</td><td><span class="check no"></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check part">~</span></td></tr>
+                  <tr><td>Update alert status</td><td><span class="check no"></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td></tr>
+                  <tr><td>Manage medicines</td><td><span class="check no"></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td></tr>
+                  <tr><td>Manage child records and watches</td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check no"></span></td><td><span class="check no"></span></td></tr>
+                  <tr><td>Manage users and roles</td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check no"></span></td><td><span class="check no"></span></td></tr>
+                  <tr><td>Export data</td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check"><svg class="i sm" style="width:11px;height:11px"><use href="#check"/></svg></span></td><td><span class="check no"></span></td></tr>
+                </table>
+                <p class="small muted" style="padding:8px 14px">~ Caregivers see only the children assigned to them.</p>
+              </div>
+            </div>
+            <div class="tcard"><div class="hd"><h4>Devices</h4><span class="muted small">6 watches · 1 needs attention</span></div>
+              <table class="t">
+                <tr><th>Watch</th><th>Child</th><th>Parent</th><th>Connection</th><th>Battery</th><th>Last sync</th><th>Firmware</th></tr>
+                <tr><td><b>AC-0961</b></td><td>Adam Tarek</td><td>Tarek Samy</td><td><span class="pill high">Offline</span></td><td>9%</td><td style="color:var(--high)">47 min ago</td><td>2.1.0</td></tr>
+                <tr><td><b>AC-1031</b></td><td>Lina Farouk</td><td>Farouk Adel</td><td><span class="pill calm">Online</span></td><td style="color:var(--high)">18%</td><td>1 min ago</td><td>2.1.0</td></tr>
+                <tr><td><b>AC-1027</b></td><td>Omar Hassan</td><td>Mona Hassan</td><td><span class="pill calm">Online</span></td><td>64%</td><td>2 min ago</td><td>2.1.0</td></tr>
+                <tr><td><b>AC-1052</b></td><td>Nour Khaled</td><td>Hoda Khaled</td><td><span class="pill calm">Online</span></td><td>52%</td><td>Now</td><td>2.0.4</td></tr>
+              </table></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap"><h5>المستخدمين والصلاحيات والساعات</h5><div class="reqs"><span>US-A01…A04</span><span>FR-WEB-20</span><span>FR-WEB-21</span><span>FR-WEB-22</span><span>FR-WEB-23</span><span>UIR-WEB-03</span><span>UIR-WEB-16</span></div></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= AI ================= -->
+<section class="sec" id="ai">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>الذكاء الاصطناعي: بيعمل إيه وبيظهر فين</h2>
+      <p>الذكاء الاصطناعي مالوش شاشة لوحده، نتايجه بتظهر جوه التطبيق والداشبورد. ونتايجه دايمًا معروضة كـ «مساعدة في القرار» مش تشخيص طبي.</p>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-card">
+        <h4>تصنيف الحالة</h4>
+        <p>بياخد النبض والأكسجين والحرارة والحركة ويصنّف الطفل لواحدة من ٣ حالات حسب تصنيفات الداتا. اللون ده هو لون الحلقة في كل الشاشات.</p>
+        <div class="states ui">
+          <div><i style="border-color:var(--calm)"></i>Calm</div>
+          <div><i style="border-color:var(--mild)"></i>Initial stress</div>
+          <div><i style="border-color:var(--high)"></i>High stress</div>
+        </div>
+        <div class="reqs"><span>FR-AI-01</span><span>FR-AI-02</span></div>
+      </div>
+      <div class="ai-card">
+        <h4>المعدل الشخصي لكل طفل</h4>
+        <p>نبض ١٠٥ ممكن يكون عادي لطفل وعالي لطفل تاني. عشان كده النظام بيتعلم المعدل الطبيعي لكل طفل من قراءاته، ويقارن بيه هو مش برقم ثابت.</p>
+        <svg viewBox="0 0 260 90" style="width:100%;height:90px;direction:ltr">
+          <rect x="0" y="28" width="260" height="30" fill="var(--calm-soft)"/>
+          <polyline points="0,46 30,44 60,48 90,42 120,45 150,40 170,14 190,18 210,42 260,44" fill="none" stroke="var(--peri)" stroke-width="2.4"/>
+          <circle cx="170" cy="14" r="4.5" fill="var(--high)"/>
+          <text x="164" y="10" text-anchor="end" font-size="9" font-family="Figtree" font-weight="700" fill="#D9443C">unusual for Omar</text>
+          <text x="4" y="72" font-size="9" font-family="Figtree" fill="#23986E" font-weight="700">Omar's baseline, 21 days</text>
+        </svg>
+        <div class="reqs"><span>FR-AI-03</span><span>FR-AI-04</span><span>FR-AI-05</span><span>NFR-ACC-02</span></div>
+      </div>
+      <div class="ai-card">
+        <h4>قرار التنبيه</h4>
+        <p>نتيجة النموذج + قواعد ثابتة = قرار. مثلًا: توتر عالي لوحده يبعت تنبيه عادي، لكن توتر عالي + خروج من منطقة آمنة يبعت تنبيه طوارئ.</p>
+        <div class="ui" style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+          <div class="row" style="gap:6px"><span class="pill mild">High stress</span>only <svg class="i sm"><use href="#chev"/></svg><span class="pill peri">Normal alert</span></div>
+          <div class="row" style="gap:6px"><span class="pill mild">High stress</span>+<span class="pill high">Left zone</span><svg class="i sm"><use href="#chev"/></svg><span class="pill high">Emergency</span></div>
+          <div class="row" style="gap:6px"><span class="pill high">SOS</span>or<span class="pill high">Fall</span><svg class="i sm"><use href="#chev"/></svg><span class="pill high">Emergency</span></div>
+        </div>
+        <div class="reqs"><span>FR-AI-06</span><span>FR-AI-07</span><span>FR-AI-08</span></div>
+      </div>
+      <div class="ai-card">
+        <h4>التعلّم من ملاحظات الأهل</h4>
+        <p>كل ملاحظة الأم بتكتبها («كان في مكان زحمة»، «كان بيلعب») بتتسجل مع الحدث، وبتستخدم في مراجعة دقة النموذج وتحديثه بشكل دوري.</p>
+        <div class="reqs"><span>FR-AI-09</span><span>FR-AI-10</span><span>FR-AI-11</span></div>
+      </div>
+      <div class="ai-card">
+        <h4>الشات بوت من مصادر موثوقة</h4>
+        <p>قبل ما يجاوب، بيدوّر في قاعدة معرفة فيها كتب ومقالات عن التوحد والتغذية، ويكتب المصدر تحت الإجابة.</p>
+        <div class="reqs"><span>FR-AI-12</span><span>FR-AI-13</span><span>FR-AI-14</span><span>FR-AI-16</span></div>
+      </div>
+      <div class="ai-card">
+        <h4>حدود واضحة</h4>
+        <p>كل تنبيه من الذكاء الاصطناعي وكل إجابة من الشات بوت مكتوب جنبها إنها مش تشخيص ومش بديل عن الدكتور أو أخصائي التغذية.</p>
+        <div class="reqs"><span>FR-AI-15</span><span>NFR-SAF-01</span><span>NFR-SAF-02</span><span>NFR-SAF-03</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COVERAGE ================= -->
+<section class="sec" id="coverage">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>تغطية ملف الـ SRS</h2>
+      <p>كل وحدة في جدول التتبع (Traceability) في آخر الملف ليها شاشة أو أكتر في اللوحة دي.</p>
+    </div>
+    <div class="coverage">
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>متابعة الساعة</b> · ٧ شاشات للساعة (US-C01…C03)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>تسجيل الدخول</b> · موبايل وويب (US-P01, US-H01, US-A01)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>ملف الطفل</b> · التطبيق والداشبورد (US-P02, US-A03)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>تتبع المكان</b> · مباشر وسجل (US-P03, US-P04)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>المناطق الآمنة</b> · إضافة وتعديل وحذف (US-P06)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>تنبيهات الطوارئ</b> · SOS وسقوط وخروج من منطقة (US-P07, US-C02)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>الأدوية</b> · جدول وتأكيد وسجل (US-P08, US-P09, US-H06)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>متابعة الذكاء الاصطناعي</b> · تصنيف وتاريخ وتحليل (US-P10, US-P11, US-H02, US-H03)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>الشات بوت</b> · طبي وغذائي بمصادر (US-P15)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>المكتبة التوعوية</b> · ٤ تصنيفات (US-P16)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>إدارة الداشبورد</b> · أدوار وصلاحيات (US-H01…H05, US-A01…A05)</span></div>
+      <div><svg class="i sm"><use href="#check"/></svg><span><b>التقارير والتصدير</b> · PDF و CSV (US-A05, US-H04)</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">AssistiveCare AI · لوحة تصميم المشروع · مبنية على ملف AssistiveCare_SRS.pdf · نوفمبر ٢٠٢٦</div>
+</footer>
+
+</div>
+</body>
+</html>
