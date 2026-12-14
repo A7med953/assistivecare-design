@@ -1,7 +1,7 @@
 :root{
-  --bg:#f3f5f2;--card:#ffffff;--soft:#e7eee8;--soft2:#dbe6dd;--line:#e1e6e1;
+  --bg:#f6f6f1;--card:#ffffff;--soft:#e7eee8;--soft2:#dbe6dd;--line:#e1e6e1;
   --pri:#6f8f7c;--pri-d:#4f6f5c;--pri-l:#a9c2b1;--ink:#1f2a24;--mut:#6b766f;
-  --red:#c95a5a;--red-l:#f7e3e1;--amb:#c79a3b;--amb-l:#f7eedb;--blu:#5c7a8a;--blu-l:#e2ecf1;--grn:#3f9a6a;--grn-l:#dff1e6;
+  --red:#c95a5a;--red-l:#f7e3e1;--amb:#c79a3b;--amb-l:#f7eedb;--blu:#4f7f9e;--blu-l:#e4eef4;--grn:#3f9a6a;--grn-l:#dff1e6;
   --r:16px;--sh:0 1px 2px rgba(20,40,30,.05),0 4px 14px rgba(20,40,30,.05);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -62,3 +62,22 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:60
 .modal>.card{max-width:560px;width:100%;max-height:90vh;overflow:auto}
 .reader{font-size:16px;line-height:2;max-width:680px}
 .empty{text-align:center;color:var(--mut);padding:30px}
+/* ===== النسخة 3: مكونات المتابعة والتنبيهات والساعة ===== */
+.gauge{padding:12px}
+.stress{border-width:2px}.stress.red{border-color:#efcfcb;background:#fffaf9}.stress.amb{border-color:#eedfbd;background:#fffcf5}.stress.grn{border-color:#cfe6d8;background:#f6fbf8}
+.ico.grn{background:var(--grn-l);color:var(--grn)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:right;font-size:12px;color:var(--mut);padding:8px 10px;background:var(--bg)}.tbl td{padding:10px;border-top:1px solid var(--line)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--blu-l)}.fb.done{font-size:13px;color:#2f5670}
+.aac{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:13px;font-weight:600}
+.aac.on{border-color:var(--blu);background:var(--blu-l)}.aac .n{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--blu);color:#fff;font-size:11px;display:grid;place-items:center}
+.watch{width:200px;padding:16px 14px 10px;border-radius:34px;background:#26302b;margin:8px auto}
+.oled{background:#000;color:#cfe9ff;font-family:monospace;border-radius:10px;aspect-ratio:2/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px;font-size:13px;text-shadow:0 0 6px rgba(160,210,255,.6)}
+.wbtns{display:flex;justify-content:space-between;color:#9fb0a6;font-size:9px;margin-top:6px}
+.upl{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--pri-l);border-radius:14px;padding:22px;margin:12px 0;cursor:pointer;color:var(--pri-d);font-weight:600}
+.gmap{cursor:crosshair}.gmap .ring{display:grid;place-items:center;font-weight:700;color:var(--pri-d);font-size:12px;position:absolute;border-radius:50%;border:2px dashed var(--pri);background:rgba(111,143,124,.15);transition:.2s}
+.lostcard{border:2px solid #efcfcb}.lostbtn{min-height:56px;font-size:17px;margin-top:10px}
+.lostbar{background:var(--red);color:#fff;border:0}
+.disclaimer{display:flex;gap:8px;align-items:flex-start;background:var(--amb-l);color:#7a5c1a;border-radius:12px;padding:10px 12px;font-size:13px}
+.disclaimer svg{flex:none;width:18px}
+.src{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+.src svg{width:14px;height:14px;vertical-align:-2px}
